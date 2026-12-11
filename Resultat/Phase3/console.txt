@@ -1,0 +1,95 @@
+
+ Q11 Valeurs manquantes (tables sources) 
+         table           variable n_NA  pct
+         zones         altitude_m    1 0.42
+         zones  distance_route_km    1 0.42
+ environnement         occupation    1 0.42
+ environnement               ndvi    1 0.42
+ environnement           pluie_mm    1 0.42
+         pluie pluie_mensuelle_mm    1 2.08
+         table ligne n_NA   pct
+         zones     8    1  7.69
+         zones    46    1  7.69
+ environnement     8    1 10.00
+ environnement    20    1 10.00
+ environnement    38    1 10.00
+         pluie    20    1 25.00
+        variable zeros manquants
+1 hauteur_eau_cm    33         2
+2 nb_inondations    69         2
+
+ Q13 Incohérences physiques (avant imputation) 
+         table  cle               variable avant apres                               motif
+         zones Z016             surface_ha   -12  <NA> Superficie non strictement positive
+         zones Z031              pente_pct   155  <NA>                   Pente hors 0-30 %
+ environnement Z052 impermeabilisation_pct   140  <NA>     Imperméabilisation hors 0-100 %
+
+ Q14 Valeurs atypiques 
+        variable   n      Q1      Q3    IQR borne_inf borne_sup nb_atypiques
+1     altitude_m 239  31.470  56.495 25.025   -6.0675   94.0325            1
+2     surface_ha 239  23.270  59.690 36.420  -31.3600  114.3200            0
+3       pluie_mm 237 521.100 605.000 83.900  395.2500  730.8500            3
+4 hauteur_eau_cm 238   6.795  26.275 19.480  -22.4250   55.4950            0
+    variable indice zone valeur                                    decision
+1 altitude_m    134 Z134  94.36 Conservée (compatible avec le dictionnaire)
+2   pluie_mm     21 Z021 756.60 Conservée (compatible avec le dictionnaire)
+3   pluie_mm    122 Z122 334.50 Conservée (compatible avec le dictionnaire)
+4   pluie_mm    124 Z124 287.90 Conservée (compatible avec le dictionnaire)
+
+ Q15 Pluie mensuelle : moyenne mobile centrée (3) 
+  commune annee mois pluie_mensuelle_mm moyenne_mobile3 observee impute
+1   Mbour  2025    8              126.8           126.8       NA   TRUE
+[OK] 48 mois complets après traitement 
+[OK] 12 mois par commune 
+
+ Q12 Cas complets et base imputée 
+Cas complets : 230 sur 240 
+[OK] cible non imputée 
+[OK] aucun relevé inventé pour les zones non appariées 
+
+ Variables dérivées recalculées après nettoyage 
+  zone avant   apres
+1 Z031 Forte Modérée
+
+ Q10 (suite) Pluie annuelle sectorielle 
+    commune annee pluie_secteur_mm nb_mois_estimes
+1  Khombole  2025            574.7               0
+2     Mbour  2025            481.0               1
+3     Thiès  2025            576.2               0
+4 Tivaouane  2025            530.5               0
+[OK] jointure commune-année sans multiplication 
+
+ Q16 Avant / après 
+           etat               variable   n     moyenne  mediane ecart_type      IQR
+        1_brute             surface_ha 240  41.0255417  39.0450 21.7878566 36.57750
+        1_brute             altitude_m 239  44.5629707  45.2200 18.6980194 25.02500
+        1_brute              pente_pct 240   5.6171250   4.9600  9.9648592  3.33750
+        1_brute      distance_route_km 239   2.1055649   1.8500  1.5290497  1.71500
+        1_brute              nb_routes 240   3.3708333   3.0000  2.4529001  3.00000
+        1_brute                   ndvi 237   0.4360759   0.4460  0.2271915  0.37200
+        1_brute impermeabilisation_pct 238  27.8547059  17.8000 26.1486829 41.86000
+        1_brute               pluie_mm 237 559.7654008 556.0000 69.1258983 83.90000
+        1_brute         hauteur_eau_cm 238  16.9186975  15.1350 12.5843927 19.48000
+        1_brute         nb_inondations 238   1.7352941   1.0000  1.8145259  3.00000
+ 2_cas_complets             surface_ha 230  40.9567826  38.7600 21.4256834 36.14000
+ 2_cas_complets             altitude_m 230  44.5185217  45.1700 18.8116619 24.94000
+ 2_cas_complets              pente_pct 230   4.9883043   5.0200  2.3345176  3.21250
+ 2_cas_complets      distance_route_km 230   2.1138261   1.8500  1.5504422  1.74500
+ 2_cas_complets              nb_routes 230   3.4130435   3.0000  2.4634985  3.00000
+ 2_cas_complets                   ndvi 230   0.4321217   0.4395  0.2254992  0.37075
+ 2_cas_complets impermeabilisation_pct 230  27.8218261  18.2000 25.1990089 41.75750
+ 2_cas_complets               pluie_mm 230 560.3843478 558.2000 69.7612010 83.72500
+ 2_cas_complets         hauteur_eau_cm 230  17.0145652  15.3850 12.6558971 19.48000
+ 2_cas_complets         nb_inondations 230   1.7130435   1.0000  1.8085929  2.75000
+      3_imputee             surface_ha 240  41.2474059  39.4450 21.5150413 36.36000
+      3_imputee             altitude_m 240  44.5629707  45.1700 18.6588612 24.82250
+      3_imputee              pente_pct 240   4.9920921   4.9600  2.3534090  3.31750
+      3_imputee      distance_route_km 240   2.1045000   1.8500  1.5259366  1.70750
+      3_imputee              nb_routes 240   3.3708333   3.0000  2.4529001  3.00000
+      3_imputee                   ndvi 238   0.4360759   0.4450  0.2267117  0.37075
+      3_imputee impermeabilisation_pct 238  27.3411345  17.7700 25.1167709 38.64250
+      3_imputee               pluie_mm 238 559.7654008 556.9500 68.9799089 82.92500
+      3_imputee         hauteur_eau_cm 238  16.9186975  15.1350 12.5843927 19.48000
+      3_imputee         nb_inondations 238   1.7352941   1.0000  1.8145259  3.00000
+
+Phase 3 terminée.

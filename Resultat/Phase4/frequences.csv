@@ -1,0 +1,80 @@
+"modalite","n","commune","variable","pct"
+"Khombole",60,"Ensemble","commune",25
+"Mbour",60,"Ensemble","commune",25
+"Thiès",60,"Ensemble","commune",25
+"Tivaouane",60,"Ensemble","commune",25
+"Agricole",85,"Ensemble","occupation",35.42
+"Forêt",61,"Ensemble","occupation",25.42
+"Habitat",60,"Ensemble","occupation",25
+"Inconnu",1,"Ensemble","occupation",0.42
+"Sol nu",31,"Ensemble","occupation",12.92
+"Sans relevé",2,"Ensemble","occupation",0.83
+"Agricole",24,"Khombole","occupation",40
+"Forêt",14,"Khombole","occupation",23.33
+"Habitat",12,"Khombole","occupation",20
+"Sol nu",10,"Khombole","occupation",16.67
+"Agricole",21,"Mbour","occupation",35
+"Forêt",16,"Mbour","occupation",26.67
+"Habitat",17,"Mbour","occupation",28.33
+"Sol nu",6,"Mbour","occupation",10
+"Agricole",17,"Thiès","occupation",28.33
+"Forêt",21,"Thiès","occupation",35
+"Habitat",13,"Thiès","occupation",21.67
+"Inconnu",1,"Thiès","occupation",1.67
+"Sol nu",6,"Thiès","occupation",10
+"Sans relevé",2,"Thiès","occupation",3.33
+"Agricole",23,"Tivaouane","occupation",38.33
+"Forêt",10,"Tivaouane","occupation",16.67
+"Habitat",18,"Tivaouane","occupation",30
+"Sol nu",9,"Tivaouane","occupation",15
+"Argileux",78,"Ensemble","sol",32.5
+"Latéritique",84,"Ensemble","sol",35
+"Sableux",76,"Ensemble","sol",31.67
+"Sans relevé",2,"Ensemble","sol",0.83
+"Argileux",21,"Khombole","sol",35
+"Latéritique",22,"Khombole","sol",36.67
+"Sableux",17,"Khombole","sol",28.33
+"Argileux",16,"Mbour","sol",26.67
+"Latéritique",24,"Mbour","sol",40
+"Sableux",20,"Mbour","sol",33.33
+"Argileux",17,"Thiès","sol",28.33
+"Latéritique",18,"Thiès","sol",30
+"Sableux",23,"Thiès","sol",38.33
+"Sans relevé",2,"Thiès","sol",3.33
+"Argileux",24,"Tivaouane","sol",40
+"Latéritique",20,"Tivaouane","sol",33.33
+"Sableux",16,"Tivaouane","sol",26.67
+"Bon",94,"Ensemble","drainage",39.17
+"Mauvais",59,"Ensemble","drainage",24.58
+"Moyen",85,"Ensemble","drainage",35.42
+"Sans relevé",2,"Ensemble","drainage",0.83
+"Bon",25,"Khombole","drainage",41.67
+"Mauvais",14,"Khombole","drainage",23.33
+"Moyen",21,"Khombole","drainage",35
+"Bon",22,"Mbour","drainage",36.67
+"Mauvais",17,"Mbour","drainage",28.33
+"Moyen",21,"Mbour","drainage",35
+"Bon",27,"Thiès","drainage",45
+"Mauvais",13,"Thiès","drainage",21.67
+"Moyen",18,"Thiès","drainage",30
+"Sans relevé",2,"Thiès","drainage",3.33
+"Bon",20,"Tivaouane","drainage",33.33
+"Mauvais",15,"Tivaouane","drainage",25
+"Moyen",25,"Tivaouane","drainage",41.67
+"Faible",98,"Ensemble","perception",40.83
+"Fort",48,"Ensemble","perception",20
+"Moyen",92,"Ensemble","perception",38.33
+"Sans relevé",2,"Ensemble","perception",0.83
+"Faible",28,"Khombole","perception",46.67
+"Fort",13,"Khombole","perception",21.67
+"Moyen",19,"Khombole","perception",31.67
+"Faible",20,"Mbour","perception",33.33
+"Fort",13,"Mbour","perception",21.67
+"Moyen",27,"Mbour","perception",45
+"Faible",23,"Thiès","perception",38.33
+"Fort",12,"Thiès","perception",20
+"Moyen",23,"Thiès","perception",38.33
+"Sans relevé",2,"Thiès","perception",3.33
+"Faible",27,"Tivaouane","perception",45
+"Fort",10,"Tivaouane","perception",16.67
+"Moyen",23,"Tivaouane","perception",38.33

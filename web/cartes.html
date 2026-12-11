@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Aide à la décision pour le risque d'inondation : zones, priorités, diagnostic spatial et atlas (Thiès, Mbour, Tivaouane, Khombole).">
+  <title>Atlas des cartes · Risque d’inondation</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%230b3c5d%27/%3E%3Cpath d=%27M16 5c4 6 8 9.500 8 14a8 8 0 0 1-16 0c0-4.500 4-8 8-14z%27 fill=%27%23edae49%27/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="lien-evitement" href="#contenu-principal">Aller au contenu</a>
+  <header class="site"></header>
+  <div class="page" id="contenu-principal">
+  <h2 class="titre-page">Atlas des cartes</h2>
+  <p class="chapo">Planches cartographiques produites par R (titre, légende, échelle, nord, répartition des classes). Cliquez sur une carte pour l’ouvrir en grand, puis l’enregistrer ou l’imprimer.</p>
+  <div class="barre-outils"><label>Thème <select id="theme"></select></label> <label>Emprise <select id="emprise"></select></label> <strong id="compte" aria-live="polite"></strong></div>
+  <div class="galerie" id="galerie"></div>
+  </div>
+  <footer class="site"></footer>
+  <script src="data/atlas.js"></script>
+  <script src="js/commun.js"></script>
+  <script src="js/atlas.js"></script>
+  <script>gabarit("cartes.html");</script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+"table","cle","variable","avant","apres","motif"
+"zones","Z016","surface_ha","-12",,"Superficie non strictement positive"
+"zones","Z031","pente_pct","155",,"Pente hors 0-30 %"
+"environnement","Z052","impermeabilisation_pct","140",,"Imperméabilisation hors 0-100 %"

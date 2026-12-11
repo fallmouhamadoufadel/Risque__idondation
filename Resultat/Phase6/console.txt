@@ -1,0 +1,93 @@
+
+ Q30 Matrice des variables 
+Zones retenues : 238 | écartées : Z004, Z018 
+[OK] 7 variables, aucune valeur manquante 
+
+ Q31 Centrage-réduction, corrélations, ACP 
+                                     variable       moyenne ecart_type
+surface_ha                         surface_ha -9.329970e-17          1
+altitude_m                         altitude_m -9.071219e-17          1
+pente_pct                           pente_pct  8.708239e-17          1
+distance_route_km           distance_route_km -4.419900e-17          1
+pluie_mm                             pluie_mm  5.306505e-16          1
+ndvi                                     ndvi  5.432308e-17          1
+impermeabilisation_pct impermeabilisation_pct -5.553302e-17          1
+[OK] matrice centrée-réduite 
+                       surface_ha altitude_m pente_pct distance_route_km pluie_mm   ndvi
+surface_ha                  1.000      0.053     0.050            -0.003   -0.012  0.079
+altitude_m                  0.053      1.000     0.538            -0.033   -0.171 -0.058
+pente_pct                   0.050      0.538     1.000            -0.055   -0.109 -0.052
+distance_route_km          -0.003     -0.033    -0.055             1.000    0.113  0.018
+pluie_mm                   -0.012     -0.171    -0.109             0.113    1.000 -0.035
+ndvi                        0.079     -0.058    -0.052             0.018   -0.035  1.000
+impermeabilisation_pct      0.037     -0.028     0.017            -0.040   -0.006 -0.642
+                       impermeabilisation_pct
+surface_ha                              0.037
+altitude_m                             -0.028
+pente_pct                               0.017
+distance_route_km                      -0.040
+pluie_mm                               -0.006
+ndvi                                   -0.642
+impermeabilisation_pct                  1.000
+  axe valeur_propre inertie_pct cumul_pct
+1   1     1.6804320   24.006171  24.00617
+2   2     1.5938923   22.769890  46.77606
+3   3     1.0553044   15.075777  61.85184
+4   4     1.0005504   14.293577  76.14542
+5   5     0.8713064   12.447234  88.59265
+6   6     0.4636304    6.623292  95.21594
+7   7     0.3348841    4.784058 100.00000
+[OK] somme des valeurs propres = 7 
+Axes retenus par Kaiser : 4 
+
+ Q32 Variables : coordonnées, contributions, cos2 
+                          PC1    PC2    PC3    PC4
+surface_ha              0.039 -0.154  0.154  0.972
+altitude_m              0.529 -0.661  0.199 -0.103
+pente_pct               0.542 -0.624  0.226 -0.093
+distance_route_km      -0.166  0.108  0.792 -0.120
+pluie_mm               -0.217  0.354  0.558 -0.013
+ndvi                   -0.735 -0.533 -0.047  0.066
+impermeabilisation_pct  0.700  0.568 -0.022  0.134
+                        PC1  PC2  PC3  PC4
+surface_ha              0.1  1.5  2.2 94.4
+altitude_m             16.7 27.4  3.7  1.1
+pente_pct              17.5 24.4  4.8  0.9
+distance_route_km       1.6  0.7 59.4  1.4
+pluie_mm                2.8  7.9 29.5  0.0
+ndvi                   32.2 17.8  0.2  0.4
+impermeabilisation_pct 29.1 20.2  0.0  1.8
+                         PC1   PC2   PC3   PC4
+surface_ha             0.001 0.024 0.024 0.944
+altitude_m             0.280 0.437 0.040 0.011
+pente_pct              0.294 0.389 0.051 0.009
+distance_route_km      0.028 0.012 0.627 0.014
+pluie_mm               0.047 0.125 0.312 0.000
+ndvi                   0.540 0.284 0.002 0.004
+impermeabilisation_pct 0.489 0.323 0.000 0.018
+10 zones contribuant le plus à l'axe 1 :
+Z057 Z107 Z072 Z118 Z158 Z238 Z078 Z082 Z145 Z159 
+2.71 2.51 2.44 2.12 2.11 2.10 1.78 1.77 1.59 1.58 
+10 zones contribuant le plus à l'axe 2 :
+Z122 Z088 Z161 Z208 Z066 Z156 Z228 Z046 Z235 Z100 
+3.49 3.08 2.75 2.27 2.22 2.05 2.01 1.79 1.78 1.75 
+
+ Profils par occupation et lien avec la hauteur (variable supplémentaire) 
+  occupation  n        PC1        PC2          PC3 surface_ha altitude_m pente_pct distance_route_km
+1   Agricole 85 -0.1835004 -0.5069416 -0.051591016   40.23868   49.36788  5.138588          2.106588
+2      Forêt 61 -1.3812219 -0.6638998 -0.006825274   42.93574   38.95857  4.680198          2.168197
+3    Habitat 60  1.3735316  1.0805896 -0.037083610   43.63250   44.07467  4.977000          2.023500
+4     Sol nu 31  0.5276274  0.5530714  0.204034662   35.07194   43.56710  5.142903          2.100968
+5    Inconnu  1  1.0837244  1.6073402  0.701520130   79.22000   29.38000  4.950000          2.490000
+  pluie_mm      ndvi impermeabilisation_pct hauteur_eau_cm
+1 545.2976 0.4748480              15.495765       11.84212
+2 569.3601 0.7275246               6.414262       11.69607
+3 557.5050 0.2271000              66.707833       30.64300
+4 583.4613 0.1718710              23.831613       14.19161
+5 605.3000 0.0910000              57.530000       28.09000
+  axe correlation_hauteur   n
+1 PC1          0.21306504 238
+2 PC2          0.68876551 238
+3 PC3          0.01390432 238
+
+Phase 6 terminée.

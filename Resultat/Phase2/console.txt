@@ -1,0 +1,28 @@
+
+ Q7 Doublons et conflits 
+[OK] aucune clé vide 
+  ref_zone occurrences versions          type
+1     Z007           2        1 Doublon exact
+[OK] clé unique dans zones 
+[OK] clé unique dans environnement après dédoublonnage 
+
+ Q8 Quatre jointures avec merge 
+ jointure lignes
+  interne    238
+   gauche    240
+   droite    239
+ complete    241
+   cle        situation
+1 Z004 Zone sans relevé
+2 Z018 Zone sans relevé
+3 Z999 Relevé sans zone
+
+ Q9 Base principale : jointure gauche 
+[OK] toutes les zones conservées, sans multiplication 
+
+ Q10 Test de clé composée commune-année-mois 
+[OK] clé composée unique 
+[OK] aucune multiplication des relevés mensuels 
+[OK] valeurs retrouvées à l'identique 
+
+Phase 2 terminée.

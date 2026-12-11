@@ -1,0 +1,156 @@
+
+ Q24 Occupation x drainage (H0 : indépendance) 
+          drainage
+occupation Bon Moyen Mauvais Sum
+  Agricole  37    26      22  85
+  Forêt     21    26      14  61
+  Habitat   22    20      18  60
+  Sol nu    14    12       5  31
+  Sum       94    84      59 237
+          drainage
+occupation   Bon Moyen Mauvais
+  Agricole 0.435 0.306   0.259
+  Forêt    0.344 0.426   0.230
+  Habitat  0.367 0.333   0.300
+  Sol nu   0.452 0.387   0.161
+          drainage
+occupation   Bon Moyen Mauvais
+  Agricole 0.394 0.310   0.373
+  Forêt    0.223 0.310   0.237
+  Habitat  0.234 0.238   0.305
+  Sol nu   0.149 0.143   0.085
+
+	Pearson's Chi-squared test
+
+data:  tc
+X-squared = 4.4463, df = 6, p-value = 0.6165
+
+Effectifs théoriques :
+          drainage
+occupation   Bon Moyen Mauvais
+  Agricole 33.71 30.13   21.16
+  Forêt    24.19 21.62   15.19
+  Habitat  23.80 21.27   14.94
+  Sol nu   12.30 10.99    7.72
+Tous les effectifs théoriques >= 5 : Khi-deux applicable. V = 0.09685231 
+
+ Q25 Pluie annuelle et hauteur d'eau (H0 : corrélation nulle) 
+
+	Shapiro-Wilk normality test
+
+data:  x$pluie_mm
+W = 0.98989, p-value = 0.09723
+
+
+	Shapiro-Wilk normality test
+
+data:  x$hauteur_eau_cm
+W = 0.9484, p-value = 1.883e-07
+
+
+	Pearson's product-moment correlation
+
+data:  x$pluie_mm and x$hauteur_eau_cm
+t = 3.1891, df = 235, p-value = 0.001622
+alternative hypothesis: true correlation is not equal to 0
+95 percent confidence interval:
+ 0.07827241 0.32272555
+sample estimates:
+      cor 
+0.2036712 
+
+
+	Spearman's rank correlation rho
+
+data:  x$pluie_mm and x$hauteur_eau_cm
+S = 1767317, p-value = 0.001644
+alternative hypothesis: true rho is not equal to 0
+sample estimates:
+      rho 
+0.2034219 
+
+
+ Q26 Drainage et perception 
+Rangs : drainage 1=Bon, 2=Moyen, 3=Mauvais ; perception 1=Faible, 2=Moyen, 3=Fort
+         perception
+drainage  Faible Moyen Fort
+  Bon         44    33   17
+  Moyen       36    33   16
+  Mauvais     18    26   15
+
+	Kendall's rank correlation tau
+
+data:  as.integer(x$drainage) and as.integer(x$perception)
+z = 1.8283, p-value = 0.0675
+alternative hypothesis: true tau is not equal to 0
+sample estimates:
+     tau 
+0.106475 
+
+
+ Q27 Routes et inondations 
+Paires distinctes : 59 sur 238 (nombreux ex aequo)
+
+	Kendall's rank correlation tau
+
+data:  x$nb_routes and x$nb_inondations
+z = 2.9548, p-value = 0.003128
+alternative hypothesis: true tau is not equal to 0
+sample estimates:
+      tau 
+0.1487842 
+
+
+ Q28 Hauteur selon l'accessibilité (H0 : pas de différence) 
+  accessibilite   n  moyenne mediane ecart_type    IQR    p_shapiro
+1        Proche 131 16.70298  15.190   12.85881 22.065 3.385053e-05
+2       Éloigné 106 17.19142  14.865   12.35321 16.765 4.419797e-04
+Levene (centre médiane) :
+Analysis of Variance Table
+
+Response: ecart
+                 Df  Sum Sq Mean Sq F value Pr(>F)
+x$accessibilite   1    30.1  30.121  0.5662 0.4525
+Residuals       235 12500.7  53.194               
+
+	Wilcoxon rank sum test with continuity correction
+
+data:  hauteur_eau_cm by accessibilite
+W = 6806, p-value = 0.7945
+alternative hypothesis: true location shift is not equal to 0
+
+
+ Q29 Risque observé 
+           risque
+commune     Faible Modéré Fort Non renseigné Sum
+  Khombole      21     22   17             0  60
+  Mbour         20     21   19             0  60
+  Thiès         22     21   15             2  60
+  Tivaouane     28     18   14             0  60
+  Sum           91     82   65             2 240
+           risque
+commune     Faible Modéré  Fort Non renseigné
+  Khombole   0.350  0.367 0.283         0.000
+  Mbour      0.333  0.350 0.317         0.000
+  Thiès      0.367  0.350 0.250         0.033
+  Tivaouane  0.467  0.300 0.233         0.000
+Aucun test entre risque et hauteur : le risque est calculé à partir de la hauteur.
+
+ Bilan 
+  question              test   n  statistique    p_valeur       effet                      mesure_effet
+1      Q24          Khi-deux 237 4.446296e+00 0.616513556  0.09685231                       V de Cramer
+2      Q25           Pearson 237 3.189066e+00 0.001621533  0.20367124                                 r
+3      Q25 Spearman (retenu) 237 1.767317e+06 0.001643557  0.20342191                               rho
+4      Q26     Kendall tau-b 238 1.828345e+00 0.067497796  0.10647504                               tau
+5      Q27     Kendall tau-b 238 2.954834e+00 0.003128377  0.14878415                               tau
+6      Q28      Mann-Whitney 237 6.806000e+03 0.794512647 -0.01973210 delta de Cliff (Proche - Éloigné)
+              decision
+1 H0 non rejetée à 5 %
+2     H0 rejetée à 5 %
+3     H0 rejetée à 5 %
+4 H0 non rejetée à 5 %
+5     H0 rejetée à 5 %
+6 H0 non rejetée à 5 %
+[OK] p-valeurs valides 
+
+Phase 5 terminée.

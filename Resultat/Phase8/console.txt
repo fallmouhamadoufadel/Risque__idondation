@@ -1,0 +1,20 @@
+Cartes : Localisation des zones par commune 
+Cartes : Hauteur d'eau maximale observée 
+Cartes : Nombre d'inondations en 2025 
+Cartes : Classes de risque observé 
+Cartes : Priorité d'intervention (règle proposée) 
+Cartes : Qualité du drainage 
+Cartes : Occupation du sol 
+Cartes : Type de sol 
+Cartes : Altitude 
+Cartes : Pente 
+Cartes : Imperméabilisation 
+Cartes : Indice de végétation (NDVI) 
+Cartes : Pluie annuelle locale 
+Cartes : Distance à la route 
+Cartes : Perception du risque 
+Cartes : Superficie des zones 
+Cartes : Qualité des données 
+[OK] 85 cartes produites 
+
+Phase 8 terminée.

@@ -1,0 +1,13 @@
+"occupation","drainage","Freq"
+"Agricole","Bon",0.435294117647059
+"Forêt","Bon",0.344262295081967
+"Habitat","Bon",0.366666666666667
+"Sol nu","Bon",0.451612903225806
+"Agricole","Moyen",0.305882352941176
+"Forêt","Moyen",0.426229508196721
+"Habitat","Moyen",0.333333333333333
+"Sol nu","Moyen",0.387096774193548
+"Agricole","Mauvais",0.258823529411765
+"Forêt","Mauvais",0.229508196721311
+"Habitat","Mauvais",0.3
+"Sol nu","Mauvais",0.161290322580645

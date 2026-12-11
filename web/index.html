@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Aide à la décision pour le risque d'inondation : zones, priorités, diagnostic spatial et atlas (Thiès, Mbour, Tivaouane, Khombole).">
+  <title>Décision · Risque d’inondation</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%230b3c5d%27/%3E%3Cpath d=%27M16 5c4 6 8 9.500 8 14a8 8 0 0 1-16 0c0-4.500 4-8 8-14z%27 fill=%27%23edae49%27/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="lib/leaflet.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="lien-evitement" href="#contenu-principal">Aller au contenu</a>
+  <header class="site"></header>
+  <main class="decision" id="contenu-principal">
+    <aside id="panneau" aria-label="Filtres">
+      <h2>Vues rapides</h2>
+      <p class="aide">Un clic applique une sélection prête à l’emploi.</p>
+      <div id="vues"></div>
+      <h2>Filtres</h2>
+      <input type="search" id="recherche" placeholder="Identifiant de zone (ex. Z067)" aria-label="Rechercher une zone">
+      <div id="filtres"></div>
+      <details><summary>Règles de priorité (modifiables)</summary><p class="aide">Les seuils recalculent immédiatement risque et priorité.</p><div id="regles"></div></details>
+      <button id="reinitialiser">Réinitialiser tout</button>
+    </aside>
+    <section id="contenu" aria-label="Carte et tableau des zones">
+      <div id="indicateurs" aria-live="polite"></div>
+      <label id="choix-theme">Type de carte <select id="theme"></select></label>
+      <div id="carte" role="region" aria-label="Carte des zones"></div>
+      <div id="barre">
+        <strong id="compte" aria-live="polite"></strong>
+        <button id="exporter" class="principal">Exporter la sélection (CSV)</button>
+      </div>
+      <div id="tableau"></div>
+    </section>
+    <aside id="fiche" aria-label="Fiche de la zone"><h2>Fiche zone</h2><p class="aide">Cliquez sur un point de la carte ou une ligne du tableau pour afficher le détail de la zone, la raison de sa priorité et des pistes d’action.</p></aside>
+  </main>
+  <footer class="site"></footer>
+  <script src="lib/leaflet.js"></script>
+  <script src="data/zones.js"></script>
+  <script src="data/couches.js"></script>
+  <script src="js/commun.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/regles.js"></script>
+  <script src="js/vues.js"></script>
+  <script src="js/filtres.js"></script>
+  <script src="js/themes.js"></script>
+  <script src="js/carte.js"></script>
+  <script src="js/app.js"></script>
+  <script>gabarit("index.html");</script>
+</body>
+</html>

@@ -1,0 +1,249 @@
+
+ Q1 Importation 
+[OK] nombre de colonnes attendu 
+Équivalence CSV / Excel non vérifiable : source unique utilisée ( environnement.csv )
+
+ Q2 Structure 
+
+--- zones ---
+Dimensions : 240 11 
+ [1] "zone"              "commune"           "x_m"               "y_m"               "latitude"         
+ [6] "longitude"         "surface_ha"        "altitude_m"        "pente_pct"         "distance_route_km"
+[11] "nb_routes"        
+  zone commune   x_m   y_m latitude longitude surface_ha altitude_m pente_pct distance_route_km nb_routes
+1 Z001   Thiès 20150 26517 14.79878 -16.92979      36.03      33.77      2.01              4.15         1
+2 Z002   Thiès 36879 30674 14.80438 -16.90648      63.00      56.23      4.26              0.37         3
+3 Z003   Thiès 20293  6665 14.77203 -16.92959      68.79      14.95      3.52              3.69         4
+4 Z004   Thiès 17536  1754 14.76541 -16.93343      60.00      73.04     10.34              1.82         1
+5 Z005   Thiès 10900 17583 14.78674 -16.94268      46.84      52.00      3.20              1.44         6
+6 Z006   Thiès 26353 30961 14.80477 -16.92115      59.31      61.09      6.77              1.41         2
+    zone  commune   x_m   y_m latitude longitude surface_ha altitude_m pente_pct distance_route_km
+235 Z235 Khombole  8942 25077 14.77684 -16.71541      45.87       4.00      1.32              2.49
+236 Z236 Khombole  6736  7366 14.75298 -16.71848      36.13      23.03      6.49              2.88
+237 Z237 Khombole 18846  4308 14.74886 -16.70161      79.21      39.42      2.44              2.02
+238 Z238 Khombole 14128 17504 14.76664 -16.70818       9.89      24.63      0.20              0.55
+239 Z239 Khombole 24609 22593 14.77349 -16.69358      74.91      58.57      2.38              1.16
+240 Z240 Khombole  8726  5548 14.75053 -16.71571      42.62      82.95      7.86              4.21
+    nb_routes
+235         3
+236         5
+237        11
+238         0
+239         3
+240         0
+'data.frame':	240 obs. of  11 variables:
+ $ zone             : chr  "Z001" "Z002" "Z003" "Z004" ...
+ $ commune          : chr  "Thiès" "Thiès" "Thiès" "Thiès" ...
+ $ x_m              : num  20150 36879 20293 17536 10900 ...
+ $ y_m              : num  26517 30674 6665 1754 17583 ...
+ $ latitude         : num  14.8 14.8 14.8 14.8 14.8 ...
+ $ longitude        : num  -16.9 -16.9 -16.9 -16.9 -16.9 ...
+ $ surface_ha       : num  36 63 68.8 60 46.8 ...
+ $ altitude_m       : num  33.8 56.2 14.9 73 52 ...
+ $ pente_pct        : num  2.01 4.26 3.52 10.34 3.2 ...
+ $ distance_route_km: num  4.15 0.37 3.69 1.82 1.44 1.41 1.63 1.27 2.54 1.31 ...
+ $ nb_routes        : int  1 3 4 1 6 2 1 2 1 3 ...
+     zone             commune               x_m             y_m           latitude       longitude     
+ Length:240         Length:240         Min.   :  176   Min.   :  128   Min.   :14.39   Min.   :-16.99  
+ Class :character   Class :character   1st Qu.: 9741   1st Qu.: 8458   1st Qu.:14.67   1st Qu.:-16.95  
+ Mode  :character   Mode  :character   Median :18514   Median :17836   Median :14.78   Median :-16.87  
+                                       Mean   :19085   Mean   :18421   Mean   :14.73   Mean   :-16.85  
+                                       3rd Qu.:27711   3rd Qu.:26627   3rd Qu.:14.84   3rd Qu.:-16.77  
+                                       Max.   :39989   Max.   :39956   Max.   :14.98   Max.   :-16.67  
+                                                                                                       
+   surface_ha       altitude_m      pente_pct       distance_route_km   nb_routes     
+ Min.   :-12.00   Min.   : 4.00   Min.   :  0.200   Min.   :0.100     Min.   : 0.000  
+ 1st Qu.: 23.09   1st Qu.:31.47   1st Qu.:  3.245   1st Qu.:1.005     1st Qu.: 2.000  
+ Median : 39.05   Median :45.22   Median :  4.960   Median :1.850     Median : 3.000  
+ Mean   : 41.03   Mean   :44.56   Mean   :  5.617   Mean   :2.106     Mean   : 3.371  
+ 3rd Qu.: 59.66   3rd Qu.:56.49   3rd Qu.:  6.582   3rd Qu.:2.720     3rd Qu.: 5.000  
+ Max.   : 79.77   Max.   :94.36   Max.   :155.000   Max.   :9.620     Max.   :14.000  
+                  NA's   :1                         NA's   :1                         
+
+--- env ---
+Dimensions : 240 10 
+ [1] "ref_zone"               "occupation"             "sol"                    "drainage"              
+ [5] "ndvi"                   "impermeabilisation_pct" "pluie_mm"               "hauteur_eau_cm"        
+ [9] "nb_inondations"         "perception"            
+  ref_zone occupation         sol drainage  ndvi impermeabilisation_pct pluie_mm hauteur_eau_cm
+1     Z001      Forêt     Sableux    Moyen 0.634                   4.87    552.0          19.08
+2     Z002    Habitat Latéritique      Bon 0.271                  51.97    542.4          18.72
+3     Z003     Sol nu     Sableux      Bon 0.290                  17.77    628.9          19.65
+4     Z005   Agricole    Argileux      Bon 0.462                  19.56    575.7          13.05
+5     Z006     Sol nu     Sableux    Moyen 0.060                  10.90    651.5          22.65
+6     Z007      Forêt    Argileux  Mauvais 0.709                   0.48    476.7          17.26
+  nb_inondations perception
+1              0     Faible
+2              1      Moyen
+3              1     Faible
+4              0     Faible
+5              2       Fort
+6              2     Faible
+    ref_zone occupation      sol drainage  ndvi impermeabilisation_pct pluie_mm hauteur_eau_cm
+235     Z237    Habitat Argileux    Moyen 0.285                  68.86    535.3          35.54
+236     Z238      Forêt Argileux    Moyen 0.798                   0.00    638.6           6.74
+237     Z239   Agricole  Sableux      Bon 0.457                   7.15    523.1           0.92
+238     Z240   Agricole Argileux  Mauvais 0.257                  22.19    561.1          23.32
+239     Z999      Forêt  Sableux    Moyen 0.634                   4.87    552.0          19.08
+240     Z007      Forêt Argileux  Mauvais 0.709                   0.48    476.7          17.26
+    nb_inondations perception
+235              5      Moyen
+236              0      Moyen
+237              0     Faible
+238              2     Faible
+239              0     Faible
+240              2     Faible
+'data.frame':	240 obs. of  10 variables:
+ $ ref_zone              : chr  "Z001" "Z002" "Z003" "Z005" ...
+ $ occupation            : chr  "Forêt" "Habitat" "Sol nu" "Agricole" ...
+ $ sol                   : chr  "Sableux" "Latéritique" "Sableux" "Argileux" ...
+ $ drainage              : chr  "Moyen" "Bon" "Bon" "Bon" ...
+ $ ndvi                  : num  0.634 0.271 0.29 0.462 0.06 0.709 0.587 NA 0.25 0.349 ...
+ $ impermeabilisation_pct: num  4.87 51.97 17.77 19.56 10.9 ...
+ $ pluie_mm              : num  552 542 629 576 652 ...
+ $ hauteur_eau_cm        : num  19.1 18.7 19.6 13.1 22.6 ...
+ $ nb_inondations        : int  0 1 1 0 2 2 1 0 2 5 ...
+ $ perception            : chr  "Faible" "Moyen" "Faible" "Faible" ...
+   ref_zone          occupation            sol              drainage              ndvi       
+ Length:240         Length:240         Length:240         Length:240         Min.   :0.0300  
+ Class :character   Class :character   Class :character   Class :character   1st Qu.:0.2355  
+ Mode  :character   Mode  :character   Mode  :character   Mode  :character   Median :0.4470  
+                                                                             Mean   :0.4380  
+                                                                             3rd Qu.:0.6140  
+                                                                             Max.   :0.9100  
+                                                                             NA's   :1       
+ impermeabilisation_pct    pluie_mm     hauteur_eau_cm   nb_inondations    perception       
+ Min.   :  0.000        Min.   :287.9   Min.   : 0.000   Min.   : 0.000   Length:240        
+ 1st Qu.:  9.027        1st Qu.:520.6   1st Qu.: 6.905   1st Qu.: 0.000   Class :character  
+ Median : 17.745        Median :555.5   Median :15.385   Median : 1.000   Mode  :character  
+ Mean   : 27.645        Mean   :559.4   Mean   :16.929   Mean   : 1.729                     
+ 3rd Qu.: 49.045        3rd Qu.:603.9   3rd Qu.:26.065   3rd Qu.: 3.000                     
+ Max.   :140.000        Max.   :756.6   Max.   :46.590   Max.   :10.000                     
+                        NA's   :1                                                           
+
+--- pluie ---
+Dimensions : 48 4 
+[1] "commune"            "annee"              "mois"               "pluie_mensuelle_mm"
+   commune annee mois pluie_mensuelle_mm
+1 Khombole  2025    1                0.0
+2 Khombole  2025    2                6.2
+3 Khombole  2025    3                3.4
+4 Khombole  2025    4                0.0
+5 Khombole  2025    5                9.4
+6 Khombole  2025    6               44.3
+     commune annee mois pluie_mensuelle_mm
+43 Tivaouane  2025    7              124.6
+44 Tivaouane  2025    8              173.2
+45 Tivaouane  2025    9              142.9
+46 Tivaouane  2025   10               41.4
+47 Tivaouane  2025   11                0.0
+48 Tivaouane  2025   12                0.0
+'data.frame':	48 obs. of  4 variables:
+ $ commune           : chr  "Khombole" "Khombole" "Khombole" "Khombole" ...
+ $ annee             : int  2025 2025 2025 2025 2025 2025 2025 2025 2025 2025 ...
+ $ mois              : int  1 2 3 4 5 6 7 8 9 10 ...
+ $ pluie_mensuelle_mm: num  0 6.2 3.4 0 9.4 ...
+   commune              annee           mois       pluie_mensuelle_mm
+ Length:48          Min.   :2025   Min.   : 1.00   Min.   :  0.00    
+ Class :character   1st Qu.:2025   1st Qu.: 3.75   1st Qu.:  1.40    
+ Mode  :character   Median :2025   Median : 6.50   Median :  7.70    
+                    Mean   :2025   Mean   : 6.50   Mean   : 43.31    
+                    3rd Qu.:2025   3rd Qu.: 9.25   3rd Qu.: 47.65    
+                    Max.   :2025   Max.   :12.00   Max.   :196.90    
+                                                   NA's   :1         
+
+ Facteurs et ordres 
+occupation : [1] "Agricole" "Forêt"    "Habitat"  "Sol nu"  
+sol : [1] "Argileux"    "Latéritique" "Sableux"    
+drainage : [1] "Bon"     "Moyen"   "Mauvais"
+perception : [1] "Faible" "Moyen"  "Fort"  
+[OK] aucune modalité de drainage perdue 
+
+ Q3 Vecteur, matrice, liste 
+ num [1:240] 36 63 68.8 60 46.8 ...
+     latitude longitude
+Z001 14.79878 -16.92979
+Z002 14.80438 -16.90648
+Z003 14.77203 -16.92959
+Z004 14.76541 -16.93343
+Z005 14.78674 -16.94268
+Z006 14.80477 -16.92115
+[1] "zones"         "environnement" "pluie"        
+Superficie totale disponible (brute, valeurs non contrôlées) : 9846.13 ha
+Superficie totale des seules valeurs positives : 9858.13 ha
+    commune nb_zones
+1  Khombole       60
+2     Mbour       60
+3     Thiès       60
+4 Tivaouane       60
+
+ Q4 Fonction et condition 
+ALERTE pente > 8 % : Z004 = 10.34 %
+ALERTE pente > 8 % : Z007 = 8.03 %
+ALERTE pente > 8 % : Z017 = 9.03 %
+ALERTE pente > 8 % : Z020 = 8.2 %
+ALERTE pente > 8 % : Z031 = 155 %
+ALERTE pente > 8 % : Z042 = 8.57 %
+ALERTE pente > 8 % : Z046 = 10.32 %
+ALERTE pente > 8 % : Z057 = 10.35 %
+ALERTE pente > 8 % : Z082 = 8.4 %
+ALERTE pente > 8 % : Z089 = 8.06 %
+ALERTE pente > 8 % : Z091 = 9.21 %
+ALERTE pente > 8 % : Z097 = 8.13 %
+ALERTE pente > 8 % : Z101 = 8.15 %
+ALERTE pente > 8 % : Z107 = 9.65 %
+ALERTE pente > 8 % : Z122 = 8.84 %
+ALERTE pente > 8 % : Z136 = 9.31 %
+ALERTE pente > 8 % : Z155 = 8.97 %
+ALERTE pente > 8 % : Z156 = 8.72 %
+ALERTE pente > 8 % : Z161 = 11.96 %
+ALERTE pente > 8 % : Z168 = 9.13 %
+ALERTE pente > 8 % : Z169 = 9.77 %
+ALERTE pente > 8 % : Z174 = 8.2 %
+ALERTE pente > 8 % : Z177 = 8.41 %
+ALERTE pente > 8 % : Z184 = 10.59 %
+ALERTE pente > 8 % : Z185 = 8.13 %
+ALERTE pente > 8 % : Z188 = 8.45 %
+ALERTE pente > 8 % : Z197 = 9.07 %
+ALERTE pente > 8 % : Z208 = 8.64 %
+ALERTE pente > 8 % : Z219 = 8.92 %
+ALERTE pente > 8 % : Z220 = 8.33 %
+
+ Q5 Classes de pente 
+[OK] boucle for et case_when identiques 
+
+ Faible Modérée   Forte 
+     53     157      30 
+
+ Q6 Pipelines 
+    commune  n surface_totale_ha surface_moyenne_ha altitude_moyenne_m altitude_mediane_m
+1     Mbour 60           2613.32           43.55533           42.59150             42.640
+2 Tivaouane 60           2510.91           41.84850           46.49967             45.930
+3     Thiès 60           2438.86           40.64767           46.10644             48.840
+4  Khombole 60           2283.04           38.05067           43.08000             43.505
+   zone   commune surface_ha pente_pct altitude_m
+1  Z031     Thiès      56.25    155.00      41.10
+2  Z004     Thiès      60.00     10.34      73.04
+3  Z046     Thiès      61.63     10.32      46.03
+4  Z169 Tivaouane      59.64      9.77      60.03
+5  Z107     Mbour      29.82      9.65      82.07
+6  Z136 Tivaouane      71.16      9.31      72.23
+7  Z091     Mbour      27.77      9.21      34.86
+8  Z168 Tivaouane      69.24      9.13      43.36
+9  Z197  Khombole      49.28      9.07      49.71
+10 Z017     Thiès      69.93      9.03      64.00
+11 Z219  Khombole      52.88      8.92      62.10
+12 Z122 Tivaouane      40.53      8.84      81.81
+13 Z208  Khombole      50.39      8.64      83.67
+14 Z042     Thiès      25.57      8.57      54.96
+15 Z177 Tivaouane      40.89      8.41      70.38
+16 Z082     Mbour      78.99      8.40      77.69
+17 Z220  Khombole      20.71      8.33      59.05
+18 Z174 Tivaouane      35.00      8.20      75.95
+19 Z101     Mbour      75.40      8.15      65.28
+20 Z097     Mbour      46.20      8.13      51.88
+21 Z185  Khombole      27.27      8.13      38.13
+22 Z089     Mbour      77.99      8.06      62.64
+23 Z007     Thiès      56.10      8.03      34.15
+
+Phase 1 terminée.

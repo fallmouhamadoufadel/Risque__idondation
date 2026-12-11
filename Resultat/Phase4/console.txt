@@ -1,0 +1,101 @@
+
+ Q17 Statistiques descriptives 
+                 variable   n     moyenne mediane     variance ecart_type        Q1       Q3    min
+1              altitude_m 240  44.5629707  45.170 3.481531e+02 18.6588612  31.54000  56.3625   4.00
+2       distance_route_km 240   2.1045000   1.850 2.328483e+00  1.5259366   1.01250   2.7200   0.10
+3          hauteur_eau_cm 238  16.9186975  15.135 1.583669e+02 12.5843927   6.79500  26.2750   0.00
+4  impermeabilisation_pct 238  27.3411345  17.770 6.308522e+02 25.1167709   9.13500  47.7775   0.00
+5          nb_inondations 238   1.7352941   1.000 3.292504e+00  1.8145259   0.00000   3.0000   0.00
+6               nb_routes 240   3.3708333   3.000 6.016719e+00  2.4529001   2.00000   5.0000   0.00
+7                    ndvi 238   0.4360759   0.445 5.139821e-02  0.2267117   0.23475   0.6055   0.03
+8               pente_pct 240   4.9920921   4.960 5.538534e+00  2.3534090   3.24500   6.5625   0.20
+9                pluie_mm 238 559.7654008 556.950 4.758228e+03 68.9799089 521.50000 604.4250 287.90
+10             surface_ha 240  41.2474059  39.445 4.628970e+02 21.5150413  23.30500  59.6650   5.07
+      max etendue
+1   94.36   90.36
+2    9.62    9.52
+3   46.59   46.59
+4   94.23   94.23
+5   10.00   10.00
+6   14.00   14.00
+7    0.91    0.88
+8   11.96   11.76
+9  756.60  468.70
+10  79.77   74.70
+
+ Q18 Graphiques 
+Zones avec hauteur : 238 
+# A tibble: 3 × 4
+  drainage     n mediane_cm moyenne_cm
+  <ord>    <int>      <dbl>      <dbl>
+1 Bon         94       11.1       13.2
+2 Moyen       85       14.2       15.4
+3 Mauvais     59       24.3       25.0
+# A tibble: 5 × 4
+  occupation     n mediane_cm moyenne_cm
+  <fct>      <int>      <dbl>      <dbl>
+1 Agricole      85       11.7       11.8
+2 Forêt         61       10.6       11.7
+3 Habitat       60       32.8       30.6
+4 Sol nu        31       13.6       14.2
+5 Inconnu        1       28.1       28.1
+
+ Q19 Coordonnées 
+                       controle nombre
+1 Latitude/longitude manquantes      0
+2        Latitude hors [-90;90]      0
+3     Longitude hors [-180;180]      0
+4          Positions dupliquées      0
+    commune  n  lat_min  lat_max   lon_min   lon_max
+1  Khombole 60 14.74322 14.79556 -16.72749 -16.67303
+2     Mbour 60 14.39428 14.44667 -16.98723 -16.93498
+3     Thiès 60 14.76345 14.81689 -16.95763 -16.90226
+4 Tivaouane 60 14.92325 14.97648 -16.83181 -16.78212
+[OK] coordonnées présentes et dans les plages 
+
+ Q20 Carte statique 
+
+ Q20 bis Contrôle des Shapefiles Sénégal / Thiès (dossier Data) 
+Fichiers .shp trouvés dans Data : 2 
+     role     fichier crs_source entites    geometrie geometries_invalides
+1 Sénégal senegal.shp     WGS 84       1 MULTIPOLYGON                    0
+2   Thiès   thies.shp     WGS 84       1      POLYGON                    0
+                                                                                       champs   lon_min
+1                                                                              GID_0, COUNTRY -17.54319
+2 GID_1, GID_0, COUNTRY, NAME_1, VARNAME_1, NL_NAME_1, TYPE_1, ENGTYPE_1, CC_1, HASC_1, ISO_1 -17.16056
+    lon_max  lat_min  lat_max
+1 -11.34247 12.30786 16.69207
+2 -16.17550 14.05101 15.45987
+Zones situées dans l'emprise du Shapefile de Thiès :
+    commune dans_emprise_thies Freq
+1  Khombole              FALSE    0
+2     Mbour              FALSE    8
+3     Thiès              FALSE    0
+4 Tivaouane              FALSE    0
+5  Khombole               TRUE   60
+6     Mbour               TRUE   52
+7     Thiès               TRUE   60
+8 Tivaouane               TRUE   60
+Le niveau administratif du Shapefile de Thiès n'est pas supposé : voir les champs ci-dessus.
+
+ Q21 Carte interactive 
+Carte interactive enregistrée.
+
+ Q22 Répartition spatiale hauteur / drainage 
+     commune drainage  n mediane_cm nb_sup_25cm
+1   Khombole      Bon 25     10.780           6
+2   Khombole    Moyen 21     16.650           4
+3   Khombole  Mauvais 14     26.015           7
+4      Mbour      Bon 22     17.945           6
+5      Mbour    Moyen 21     13.990           7
+6      Mbour  Mauvais 17     22.830           6
+7      Thiès      Bon 27     12.430           3
+8      Thiès    Moyen 18     15.980           5
+9      Thiès  Mauvais 13     25.040           7
+10 Tivaouane      Bon 20      9.995           1
+11 Tivaouane    Moyen 25     11.700           5
+12 Tivaouane  Mauvais 15     27.140           8
+
+ Q23 Séries de pluie 
+
+Phase 4 terminée.

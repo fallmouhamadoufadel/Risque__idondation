@@ -1,0 +1,36 @@
+
+ Moran global par commune (valeurs observées) 
+   commune           variable  n             I     attendu     p p_corrigee
+  Khombole      Hauteur d'eau 60 -0.0680481154 -0.01694915 0.769  0.9674667
+  Khombole        Inondations 60 -0.0835194283 -0.01694915 0.856  0.9674667
+  Khombole Imperméabilisation 60 -0.0564462094 -0.01694915 0.723  0.9674667
+  Khombole           Altitude 60 -0.0005776212 -0.01694915 0.371  0.9674667
+     Mbour      Hauteur d'eau 60 -0.0292402084 -0.01694915 0.523  0.9674667
+     Mbour        Inondations 60 -0.0721596725 -0.01694915 0.801  0.9674667
+     Mbour Imperméabilisation 60  0.0310378599 -0.01694915 0.222  0.9674667
+     Mbour           Altitude 60 -0.0997761590 -0.01694915 0.907  0.9674667
+     Thiès      Hauteur d'eau 58  0.0053062789 -0.01754386 0.337  0.9674667
+     Thiès        Inondations 58 -0.0412831004 -0.01754386 0.615  0.9674667
+     Thiès Imperméabilisation 57 -0.0523426358 -0.01785714 0.657  0.9674667
+     Thiès           Altitude 59  0.0290791013 -0.01724138 0.235  0.9674667
+ Tivaouane      Hauteur d'eau 60 -0.0864137369 -0.01694915 0.854  0.9674667
+ Tivaouane        Inondations 60 -0.1351163598 -0.01694915 0.981  0.9810000
+ Tivaouane Imperméabilisation 60 -0.0594088429 -0.01694915 0.729  0.9674667
+ Tivaouane           Altitude 60  0.0358879450 -0.01694915 0.211  0.9674667
+           
+            Bas-Bas Bas-Haut Haut-Bas Haut-Haut Non significatif
+  Khombole        0        0        0         0               60
+  Mbour           1        4        1         0               54
+  Thiès           1        0        0         0               57
+  Tivaouane       0        2        1         2               55
+Zones locales significatives après correction BH : 0 
+[OK] pseudo p-valeurs valides 
+
+ Cartes LISA 
+
+ Export vers l'interface web 
+Couches exportées vers le web : senegal, thies 
+[OK] interface web alimentée 
+Ouvrir : C:/GMT/L3/TP_Ndour/Projet_R_analyse_spatial/Projet_geomatique_R_visualisation_spatiale/web/index.html 
+
+Phase 9 terminée.
