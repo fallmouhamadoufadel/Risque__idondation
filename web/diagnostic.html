@@ -3,35 +3,106 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Aide à la décision pour le risque d'inondation : zones, priorités, diagnostic spatial et atlas (Thiès, Mbour, Tivaouane, Khombole).">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Diagnostic spatial : distribution des hauteurs d'eau, comparaison des communes, ACP, tests statistiques et autocorrélation spatiale.">
   <title>Diagnostic spatial · Risque d’inondation</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%230b3c5d%27/%3E%3Cpath d=%27M16 5c4 6 8 9.500 8 14a8 8 0 0 1-16 0c0-4.500 4-8 8-14z%27 fill=%27%23edae49%27/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%230b6e99%27/%3E%3Cpath d=%27M16 5c4 6 8 9.500 8 14a8 8 0 0 1-16 0c0-4.500 4-8 8-14z%27 fill=%27%23edae49%27/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <a class="lien-evitement" href="#contenu-principal">Aller au contenu</a>
   <header class="site"></header>
-  <div class="page" id="contenu-principal">
-  <h2 class="titre-page">Diagnostic spatial</h2>
-  <p class="chapo">Distribution des hauteurs d’eau, comparaison des communes, relations entre variables, analyse en composantes principales et tests statistiques. Toutes les valeurs affichées sont des valeurs observées : les données manquantes restent vides.</p>
-  <div class="barre-outils"><label>Secteur <select id="secteur"></select></label> <span id="genere" class="aide"></span></div>
-  <div id="indicateurs"></div>
-  <div class="grille">
-    <section class="bloc"><h2>Distribution de la hauteur d'eau</h2><div id="histo"></div></section>
-    <section class="bloc"><h2>Hauteur médiane par <select id="groupe" aria-label="Variable de regroupement"></select></h2><div id="barres"></div></section>
-    <section class="bloc"><h2>Risque observé : comparaison des 4 communes</h2><div id="risques"></div></section>
-    <section class="bloc"><h2>Nuage : <select id="x" aria-label="Variable X"></select> / <select id="y" aria-label="Variable Y"></select></h2><div id="nuage"></div></section>
-    <section class="bloc"><h2>Pluie mensuelle (mm)</h2><div id="pluie"></div></section>
-    <section class="bloc"><h2>ACP : plan des individus</h2><div id="acp"></div></section>
-  </div>
-  <section class="bloc"><h2 id="titre-selection">Zones sélectionnées</h2><p>Cliquez sur une barre ou un point d’un graphique pour lister les zones correspondantes.</p><div id="selection"></div></section>
-  <section class="bloc"><h2>Statistiques descriptives (secteur choisi)</h2><div id="stats"></div></section>
-  <section class="bloc"><h2>Autocorrélation spatiale : Moran global</h2><p>6 plus proches voisins par commune, 999 permutations, test d'une autocorrélation positive. I proche de la valeur attendue : pas de structure détectée. Calculé par R, non recalculé par les filtres.</p><div id="moran"></div></section>
-  <section class="bloc"><h2>Moran local : zones à p brute &lt; 0,05 (secteur choisi)</h2><p>Liste exploratoire : après correction pour tests multiples, aucune zone n'est significative.</p><div id="local"></div></section>
-  <section class="bloc"><h2>Tests statistiques (ensemble)</h2><div id="tests"></div></section>
-  <section class="bloc"><h2>Corrélations entre variables de l'ACP</h2><div id="correlation"></div></section>
-  <section class="bloc"><h2>Journal de nettoyage</h2><p>Seules les corrections réelles sont listées : doublons supprimés et valeurs invalides remises à « manquant ». Aucune valeur n’est remplacée par une estimation.</p><div id="journal"></div></section>
-  </div>
+  <main class="page" id="contenu-principal">
+    <h2 class="titre-page">Diagnostic spatial</h2>
+    <p class="chapo">Distribution des hauteurs d’eau, comparaison des communes, relations entre variables, analyse en composantes principales, tests statistiques et autocorrélation spatiale. Toutes les valeurs sont observées : aucune donnée manquante n’est transformée en zéro.</p>
+    <div class="barre-outils">
+      <label>Secteur <select id="secteur"></select></label>
+      <span id="genere" class="aide"></span>
+      <a id="lien-carte" class="bouton" href="decision.html">Voir ce secteur sur la carte de décision →</a>
+    </div>
+    <div id="indicateurs"></div>
+    <div class="grille">
+      <section class="bloc">
+        <h2>Distribution de la hauteur d'eau (avec médiane)</h2>
+        <p class="aide">Classes de 5 cm · valeurs observées uniquement</p>
+        <div id="histo"></div>
+      </section>
+      <section class="bloc">
+        <h2>Hauteur médiane par <select id="groupe" aria-label="Variable de regroupement"></select></h2>
+        <p class="aide">Écarts descriptifs (sans inférence de causalité)</p>
+        <div id="barres"></div>
+      </section>
+      <section class="bloc">
+        <h2>Risque observé : comparaison des 4 communes</h2>
+        <p class="aide">Palette daltonien-compatible (Faible / Modéré / Fort)</p>
+        <div id="risques"></div>
+      </section>
+      <section class="bloc">
+        <h2>Nuage : <select id="x" aria-label="Variable X"></select> / <select id="y" aria-label="Variable Y"></select></h2>
+        <p class="aide">Association statistique descriptive sur cas complets</p>
+        <div id="nuage"></div>
+      </section>
+      <section class="bloc">
+        <h2>Pluie mensuelle (mm)</h2>
+        <p class="aide">Relevés mensuels par commune (mois manquants signalés)</p>
+        <div id="pluie"></div>
+      </section>
+      <section class="bloc">
+        <h2>ACP : plan des individus</h2>
+        <p class="aide">ACP normée sur 7 variables (axes 1 et 2 : ~46,8 % d’inertie)</p>
+        <div id="acp"></div>
+      </section>
+    </div>
+
+    <section class="bloc">
+      <h2 id="titre-selection">Zones sélectionnées</h2>
+      <p>Cliquez sur une barre ou un point d’un graphique (ou validez au clavier) pour lister les zones correspondantes.</p>
+      <p id="lien-selection"></p>
+      <div id="selection"></div>
+    </section>
+
+    <section class="bloc">
+      <h2>Statistiques descriptives (secteur choisi)</h2>
+      <div id="stats"></div>
+    </section>
+
+    <section class="bloc">
+      <h2>ACP : inertie des axes (éboulis)</h2>
+      <div id="inertie"></div>
+    </section>
+
+    <section class="bloc">
+      <h2>Matrice de corrélation (carte de chaleur divergente)</h2>
+      <p class="aide">Centrée sur 0 : bleu = corrélation positive, rouge = corrélation négative.</p>
+      <div id="correlation"></div>
+    </section>
+
+    <section class="bloc">
+      <h2>Autocorrélation spatiale : Moran global</h2>
+      <p>Matrice des 6 plus proches voisins par commune (pondération uniforme 1/6, coordonnées métriques UTM 28N), 999 permutations, test unilatéral d’autocorrélation positive, correction de Benjamini-Hochberg. L’absence de significativité sur des points ne prouve pas l’absence de structure spatiale réelle.</p>
+      <div id="moran"></div>
+    </section>
+
+    <section class="bloc">
+      <h2>Moran local (LISA) : zones à p brute &lt; 0,05 (secteur choisi)</h2>
+      <p>Liste exploratoire : après correction BH pour tests multiples, aucune zone ne reste significative.</p>
+      <div id="local"></div>
+    </section>
+
+    <section class="bloc">
+      <h2>Tests statistiques (ensemble)</h2>
+      <div id="tests"></div>
+    </section>
+
+    <section class="bloc">
+      <h2>Journal de nettoyage</h2>
+      <p>Traçabilité complète : doublon supprimé et valeurs hors plage remises à « manquant ». Aucune imputation.</p>
+      <div id="journal"></div>
+    </section>
+  </main>
   <footer class="site"></footer>
   <script src="data/zones.js"></script>
   <script src="data/diagnostic.js"></script>

@@ -1,8 +1,12 @@
 // Filtres à facettes : le compteur d'une option tient compte de tous les AUTRES filtres.
-const etat = { texte: "", cases: {}, min: {} };
+const etat = { texte: "", cases: {}, min: {}, ids: null }; // ids : liste de zones transmise par un lien profond
 let ongletActif = "";
 function passe(z, ignorer) {
-  if (etat.texte && !z.zone.toLowerCase().includes(etat.texte)) return false;
+  if (etat.ids && !etat.ids.has(z.zone)) return false;
+  if (etat.texte) {
+    const cible = `${z.zone} ${z.commune}`.toLowerCase();
+    if (!cible.includes(etat.texte)) return false;
+  }
   for (const [c, choix] of Object.entries(etat.cases))
     if (c !== ignorer && choix.size && !choix.has(String(z[c] ?? "Non renseigné"))) return false;
   for (const [c, m] of Object.entries(etat.min))

@@ -1,0 +1,261 @@
+/* ==========================================================================
+   tokens.css — Système de design (couleurs, typographie, espaces, états)
+   Plateforme d'aide à la décision : risque d'inondation
+   ========================================================================== */
+
+/* Police locale Inter Variable (latin + latin-ext pour les caractères français) */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../lib/fonts/inter-latin-ext-wght-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D1, U+02D8-02DB, U+02DC, U+02DD, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../lib/fonts/inter-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  color-scheme: light dark;
+
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+
+  /* --- Palette de marque (3 couleurs principales : #0b3c5d, #0b6e99, #edae49) --- */
+  --bleu-nuit: #0b3c5d;
+  --bleu-nuit-700: #09496e;
+  --turquoise: #0b6e99;
+  --turquoise-texte: #0b6e99;
+  --ambre: #edae49;
+  --titre-fort: #0b3c5d;
+  --bouton-primaire-fond: #0b6e99;
+  --bouton-primaire-texte: #ffffff;
+
+  /* --- Couleurs sémantiques (Mode clair par défaut) --- */
+  --fond: #f6f9fb;
+  --surface: #ffffff;
+  --surface-attenuée: #edf3f7;
+  --bordure: #d6e0e8;
+  --texte: #1a2530;
+  --texte-secondaire: #52616d;
+
+  /* --- États transversaux --- */
+  --etat-survol-fond: #EEF3F7;
+  --etat-survol-fond: color-mix(in srgb, var(--turquoise) 8%, var(--surface));
+  --etat-actif-fond: #E3F5F3;
+  --etat-actif-fond: color-mix(in srgb, var(--turquoise) 14%, var(--surface));
+  --etat-desactive-opacite: 0.5;
+  --focus-contour: 2px solid var(--turquoise);
+  --focus-decalage: 2px;
+  --etat-erreur-fond: #FDECEC;
+  --etat-erreur-texte: #9E1C18;
+  --etat-erreur-bordure: #E5A9A7;
+  --etat-alerte-fond: #FEF5E6;
+  --etat-alerte-bordure: #E9B44C;
+  --squelette-base: #E4E9EF;
+  --squelette-reflet: #F2F5F8;
+
+  /* --- Typographie (famille unique + échelle fluide clamp) --- */
+  --police-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --police-mono: ui-monospace, "Cascadia Code", "Fira Code", monospace;
+  --texte-xs: clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);
+  --texte-sm: clamp(0.8125rem, 0.78rem + 0.18vw, 0.875rem);
+  --texte-base: clamp(0.9375rem, 0.9rem + 0.2vw, 1rem);
+  --texte-lg: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+  --texte-xl: clamp(1.25rem, 1.12rem + 0.65vw, 1.625rem);
+  --texte-hero: clamp(1.5rem, 1.25rem + 1.5vw, 2.25rem);
+  --interligne-texte: 1.5;
+  --interligne-titre: 1.2;
+
+  /* --- Échelle d'espacement (base 4 px) --- */
+  --espace-1: 4px;
+  --espace-2: 8px;
+  --espace-3: 12px;
+  --espace-4: 16px;
+  --espace-6: 24px;
+  --espace-8: 32px;
+  --espace-12: 48px;
+
+  /* --- Formes, bordures et ombres légères --- */
+  --rayon-carte: 8px;
+  --rayon-champ: 6px;
+  --rayon-pilule: 999px;
+  --ombre-legere: 0 1px 2px rgba(15, 27, 42, 0.05);
+  --ombre-carte: 0 1px 3px rgba(15, 27, 42, 0.06), 0 4px 12px rgba(16, 43, 70, 0.05);
+  --transition-rapide: 160ms cubic-bezier(0.2, 0, 0, 1);
+
+  /* --- Dimensions structurelles --- */
+  --h-header: 56px;
+  --cible-tactile: 44px;
+
+  /* --- Couleurs des données (réservées aux données, toujours avec étiquette) --- */
+  --risque-faible: #4daf4a;
+  --risque-modere: #ff7f00;
+  --risque-fort: #d7191c;
+  --sans-mesure: #8a8f94;
+
+  /* Hauteur d'eau (rampe séquentielle bleue) */
+  --eau-seq-1: #DCEBF7;
+  --eau-seq-2: #9ECAE1;
+  --eau-seq-3: #4292C6;
+  --eau-seq-4: #2171B5;
+  --eau-seq-5: #08306B;
+
+  /* Priorités P1/P2/P3/À documenter */
+  --prio-p1: #d7191c;
+  --prio-p2: #ff7f00;
+  --prio-p3: #4daf4a;
+  --prio-doc: #8a8f94;
+
+  /* --- Alias de compatibilité avec style.css existant --- */
+  --marine: var(--bleu-nuit);
+  --marine-700: var(--bleu-nuit-700);
+  --eau: var(--turquoise-texte);
+  --eau-100: var(--etat-actif-fond);
+  --sable: #E9B44C;
+  --texte-doux: var(--texte-secondaire);
+  --carte: var(--surface);
+  --trait: var(--bordure);
+  --bleu-900: var(--bleu-nuit);
+  --bleu-700: var(--turquoise-texte);
+  --bleu-100: var(--etat-actif-fond);
+  --ambre: var(--sable);
+  --rayon: var(--rayon-carte);
+  --ombre: var(--ombre-carte);
+}
+
+/* --- Mode sombre : automatique via prefers-color-scheme --- */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --fond: #0B1622;
+    --surface: #111F2E;
+    --surface-attenuée: #16273A;
+    --bordure: #223347;
+    --texte: #E6EDF5;
+    --texte-secondaire: #93A4B7;
+    --turquoise-texte: #38a3d1;
+    --titre-fort: #e6edf5;
+    --bouton-primaire-fond: #0b6e99;
+    --bouton-primaire-texte: #ffffff;
+    --etat-survol-fond: #182B3E;
+    --etat-actif-fond: #13313B;
+    --etat-erreur-fond: #36171B;
+    --etat-erreur-texte: #F6A6A3;
+    --etat-erreur-bordure: #7C2D2A;
+    --etat-alerte-fond: #2E2414;
+    --etat-alerte-bordure: #B8862D;
+    --squelette-base: #1A2B3D;
+    --squelette-reflet: #24384E;
+    --ombre-legere: 0 1px 2px rgba(0, 0, 0, 0.25);
+    --ombre-carte: 0 2px 6px rgba(0, 0, 0, 0.35);
+    --marine: #102B46;
+    --bleu-900: #E6EDF5;
+  }
+}
+
+/* --- Mode sombre : forcé par le bouton de bascule --- */
+:root[data-theme="dark"] {
+  --fond: #0B1622;
+  --surface: #111F2E;
+  --surface-attenuée: #16273A;
+  --bordure: #223347;
+  --texte: #E6EDF5;
+  --texte-secondaire: #93A4B7;
+  --turquoise-texte: #27C6B5;
+  --titre-fort: #E6EDF5;
+  --bouton-primaire-fond: #27C6B5;
+  --bouton-primaire-texte: #0B1622;
+  --etat-survol-fond: #182B3E;
+  --etat-actif-fond: #13313B;
+  --etat-erreur-fond: #36171B;
+  --etat-erreur-texte: #F6A6A3;
+  --etat-erreur-bordure: #7C2D2A;
+  --etat-alerte-fond: #2E2414;
+  --etat-alerte-bordure: #B8862D;
+  --squelette-base: #1A2B3D;
+  --squelette-reflet: #24384E;
+  --ombre-legere: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --ombre-carte: 0 2px 6px rgba(0, 0, 0, 0.35);
+  --marine: #102B46;
+  --bleu-900: #E6EDF5;
+}
+
+/* ==========================================================================
+   États transversaux réutilisables
+   ========================================================================== */
+
+/* Typographie tabulaire pour KPI, tableaux et coordonnées */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Focus clavier visible et uniforme */
+:focus-visible {
+  outline: var(--focus-contour);
+  outline-offset: var(--focus-decalage);
+}
+
+/* État désactivé */
+:disabled,
+[aria-disabled="true"] {
+  opacity: var(--etat-desactive-opacite);
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* État de chargement (squelette) */
+@keyframes squelette-onde {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.squelette {
+  background: linear-gradient(90deg, var(--squelette-base) 25%, var(--squelette-reflet) 50%, var(--squelette-base) 75%);
+  background-size: 200% 100%;
+  animation: squelette-onde 1.5s ease-in-out infinite;
+  border-radius: var(--rayon-champ);
+  color: transparent;
+  user-select: none;
+}
+
+/* État vide */
+.etat-vide {
+  padding: var(--espace-4);
+  color: var(--texte-secondaire);
+  background: var(--surface);
+  border: 1px dashed var(--bordure);
+  border-radius: var(--rayon-carte);
+  text-align: center;
+}
+
+/* État d'erreur */
+.etat-erreur {
+  padding: var(--espace-3) var(--espace-4);
+  color: var(--etat-erreur-texte);
+  background: var(--etat-erreur-fond);
+  border: 1px solid var(--etat-erreur-bordure);
+  border-left: 4px solid var(--etat-erreur-texte);
+  border-radius: var(--rayon-champ);
+  font-size: var(--texte-sm);
+}
+
+/* Respect de la préférence de réduction des mouvements */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
