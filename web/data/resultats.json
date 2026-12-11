@@ -1,4 +1,8 @@
 {
+  "version": "1.0.0",
+  "date_generation": "2026-12-11T22:02:40Z",
+  "nb_lignes": 240,
+  "crs": "EPSG:4326 (WGS84)",
   "total_zones": 240,
   "nb_p1": 110,
   "nb_p2": 44,

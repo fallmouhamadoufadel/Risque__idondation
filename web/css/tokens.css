@@ -3,23 +3,27 @@
    Plateforme d'aide à la décision : risque d'inondation
    ========================================================================== */
 
-/* Police locale Inter Variable (latin + latin-ext pour les caractères français) */
+/* Police locale IBM Plex Sans (400, 600, 700) */
 @font-face {
-  font-family: "Inter";
+  font-family: "IBM Plex Sans";
   font-style: normal;
-  font-weight: 100 900;
+  font-weight: 400;
   font-display: swap;
-  src: url("../lib/fonts/inter-latin-ext-wght-normal.woff2") format("woff2");
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D1, U+02D8-02DB, U+02DC, U+02DD, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  src: url("../lib/fonts/ibm-plex-sans-400.woff2") format("woff2");
 }
-
 @font-face {
-  font-family: "Inter";
+  font-family: "IBM Plex Sans";
   font-style: normal;
-  font-weight: 100 900;
+  font-weight: 600;
   font-display: swap;
-  src: url("../lib/fonts/inter-latin-wght-normal.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  src: url("../lib/fonts/ibm-plex-sans-600.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../lib/fonts/ibm-plex-sans-700.woff2") format("woff2");
 }
 
 :root {
@@ -66,15 +70,15 @@
   --squelette-base: #E4E9EF;
   --squelette-reflet: #F2F5F8;
 
-  /* --- Typographie (famille unique + échelle fluide clamp) --- */
-  --police-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  /* --- Typographie (famille unique + échelle fluide clamp, ratio >= 1.25) --- */
+  --police-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --police-mono: ui-monospace, "Cascadia Code", "Fira Code", monospace;
-  --texte-xs: clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);
-  --texte-sm: clamp(0.8125rem, 0.78rem + 0.18vw, 0.875rem);
-  --texte-base: clamp(0.9375rem, 0.9rem + 0.2vw, 1rem);
-  --texte-lg: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
-  --texte-xl: clamp(1.25rem, 1.12rem + 0.65vw, 1.625rem);
-  --texte-hero: clamp(1.5rem, 1.25rem + 1.5vw, 2.25rem);
+  --texte-xs: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+  --texte-sm: clamp(0.875rem, 0.85rem + 0.12vw, 0.9375rem);
+  --texte-base: clamp(0.95rem, 0.92rem + 0.18vw, 1.02rem);
+  --texte-lg: clamp(1.2rem, 1.12rem + 0.35vw, 1.35rem);
+  --texte-xl: clamp(1.55rem, 1.35rem + 0.8vw, 1.95rem);
+  --texte-hero: clamp(1.85rem, 1.45rem + 1.8vw, 2.55rem);
   --interligne-texte: 1.5;
   --interligne-titre: 1.2;
 
