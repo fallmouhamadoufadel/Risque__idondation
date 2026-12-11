@@ -153,11 +153,28 @@ function gabarit(pageActive) {
     nav.append(a);
   }
 
-  // Bouton bascule clair / sombre
-  const boutonTheme = el("button", themeActif() === "dark" ? "Mode clair" : "Mode sombre");
+  // Bouton bascule clair / sombre en icône à droite
+  const iconeTheme = () => {
+    const svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("width", "18");
+    svg.setAttribute("height", "18");
+    svg.setAttribute("fill", "none");
+    svg.setAttribute("stroke", "currentColor");
+    svg.setAttribute("stroke-width", "2");
+    svg.setAttribute("aria-hidden", "true");
+    const p = document.createElementNS(NS, "path");
+    p.setAttribute("d", themeActif() === "dark"
+      ? "M12 3v2m0 14v2m9-9h-2M5 12H3m15.36-6.36-1.41 1.41M7.05 16.95l-1.41 1.41m12.72 0-1.41-1.41M7.05 7.05 5.64 5.64M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z"
+      : "M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z");
+    svg.append(p);
+    return svg;
+  };
+  const boutonTheme = el("button");
   boutonTheme.type = "button";
   boutonTheme.className = "bouton-theme";
-  boutonTheme.setAttribute("aria-label", "Basculer entre le mode clair et le mode sombre");
+  boutonTheme.setAttribute("aria-label", themeActif() === "dark" ? "Passer au mode clair" : "Passer au mode sombre");
+  boutonTheme.replaceChildren(iconeTheme());
   boutonTheme.onclick = () => {
     const suivant = themeActif() === "dark" ? "light" : "dark";
     const sysDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
@@ -171,10 +188,14 @@ function gabarit(pageActive) {
       try { localStorage.setItem("theme", suivant); } catch {}
       appliquerMetaColorScheme(suivant);
     }
-    boutonTheme.textContent = suivant === "dark" ? "Mode clair" : "Mode sombre";
+    boutonTheme.setAttribute("aria-label", suivant === "dark" ? "Passer au mode clair" : "Passer au mode sombre");
+    boutonTheme.replaceChildren(iconeTheme());
     window.dispatchEvent(new CustomEvent("themechange", { detail: suivant }));
   };
-  const majBoutonTheme = () => { boutonTheme.textContent = themeActif() === "dark" ? "Mode clair" : "Mode sombre"; };
+  const majBoutonTheme = () => {
+    boutonTheme.setAttribute("aria-label", themeActif() === "dark" ? "Passer au mode clair" : "Passer au mode sombre");
+    boutonTheme.replaceChildren(iconeTheme());
+  };
   if (window.matchMedia) window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", majBoutonTheme);
 
   // Bouton menu mobile
@@ -188,7 +209,7 @@ function gabarit(pageActive) {
     bouton.setAttribute("aria-expanded", String(ouvert));
   };
 
-  h.replaceChildren(marque, boutonTheme, nav, bouton);
+  h.replaceChildren(marque, nav, boutonTheme, bouton);
 
   // Pied de page institutionnel en 4 parties
   const f = document.querySelector("footer.site");
@@ -293,8 +314,12 @@ if (probeHint.popover !== 'hint') {
 }
 
 if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', () => initTooltipsNatifs());
+  document.addEventListener('DOMContentLoaded', () => {
+    if (document.body.dataset.page) gabarit(document.body.dataset.page);
+    initTooltipsNatifs();
+  });
 } else {
+  if (document.body.dataset.page) gabarit(document.body.dataset.page);
   initTooltipsNatifs();
 }
 function activerLightDismiss(dialog) {

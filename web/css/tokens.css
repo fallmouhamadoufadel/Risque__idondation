@@ -249,7 +249,6 @@
   color: var(--etat-erreur-texte);
   background: var(--etat-erreur-fond);
   border: 1px solid var(--etat-erreur-bordure);
-  border-left: 4px solid var(--etat-erreur-texte);
   border-radius: var(--rayon-champ);
   font-size: var(--texte-sm);
 }

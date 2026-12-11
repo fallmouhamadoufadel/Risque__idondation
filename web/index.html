@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body data-page="index.html">
   <a class="lien-evitement" href="#contenu-principal">Aller au contenu</a>
   <header class="site"></header>
   <main class="page" id="contenu-principal">
@@ -25,8 +25,8 @@
           <h2 id="titre-hero">Comprendre les territoires, analyser les risques et orienter les priorités d’intervention.</h2>
           <p class="lead" id="phrase-hero">Une plateforme SIG d’exploration spatiale et d’aide à la décision consacrée aux zones exposées aux inondations dans les communes de Thiès, Mbour, Tivaouane et Khombole.</p>
           <div class="actions">
-            <a class="bouton principal sur-fond" href="decision.html">Explorer les zones</a>
-            <a class="bouton sur-fond" href="exploration.html">Exploration territoriale</a>
+            <a class="bouton principal sur-fond" href="decision.html">Ouvrir la carte de décision</a>
+            <a class="bouton sur-fond" href="exploration.html">Comparer les communes</a>
             <a class="bouton sur-fond" href="diagnostic.html">Consulter le diagnostic</a>
           </div>
         </div>
@@ -88,14 +88,13 @@
     <p class="mention"><strong>Limites des données.</strong> Les données proviennent du travail pratique (L3 Géomatique, UIDT Thiès) et n’ont pas fait l’objet d’une validation indépendante sur le terrain. Les résultats doivent être interprétés dans les limites des observations disponibles ; toute valeur absente est affichée comme « Non disponible » ou « — ».</p>
   </main>
   <footer class="site"></footer>
-  <script src="lib/leaflet.js"></script>
-  <script src="data/zones.js"></script>
-  <script src="data/couches.js"></script>
-  <script src="data/diagnostic.js"></script>
-  <script src="js/commun.js"></script>
-  <script src="js/config.js"></script>
-  <script src="js/regles.js"></script>
-  <script src="js/accueil.js"></script>
-  <script>gabarit("index.html");</script>
+  <script defer src="lib/leaflet.js"></script>
+  <script defer src="data/zones.js"></script>
+  <script defer src="data/couches.js"></script>
+  <script defer src="data/diagnostic.js"></script>
+  <script defer src="js/commun.js"></script>
+  <script defer src="js/config.js"></script>
+  <script defer src="js/regles.js"></script>
+  <script defer src="js/accueil.js"></script>
 </body>
 </html>

@@ -16,11 +16,16 @@ html {
 body {
   margin: 0;
   font-family: var(--police-sans);
-  font-size: var(--texte-base);
+  font-size: var(--texte-sm);
   color: var(--texte);
   background: var(--fond);
   line-height: var(--interligne-texte);
   -webkit-font-smoothing: antialiased;
+}
+
+p, li, dd, figcaption {
+  max-width: 68ch;
+  text-wrap: pretty;
 }
 
 a {
@@ -80,7 +85,8 @@ h2 {
 .chapo {
   color: var(--texte-secondaire);
   margin: 0 0 var(--espace-4);
-  max-width: 78ch;
+  max-width: 68ch;
+  text-wrap: pretty;
 }
 
 .titre-section {
@@ -95,7 +101,8 @@ h2 {
   color: var(--texte-secondaire);
   margin: 0 0 var(--espace-3);
   font-size: var(--texte-sm);
-  max-width: 80ch;
+  max-width: 68ch;
+  text-wrap: pretty;
 }
 
 .sr-only {

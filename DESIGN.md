@@ -35,7 +35,7 @@
 ---
 
 ## 2. Typographie
-- **Famille unique embarquée en local** : `Inter` Variable (`web/lib/fonts/inter-latin-wght-normal.woff2` + `inter-latin-ext-wght-normal.woff2`).
+- **Famille unique embarquée en local** : `IBM Plex Sans` (`web/lib/fonts/ibm-plex-sans-400.woff2`, `600.woff2`, `700.woff2`).
 - **Échelle fluide (`clamp()`)** : `--texte-xs` (`0.75–0.8125rem`), `--texte-sm` (`0.8125–0.875rem`), `--texte-base` (`0.9375–1rem`), `--texte-lg`, `--texte-xl`, `--texte-hero`.
 - **Chiffres tabulaires** : `font-variant-numeric: tabular-nums` appliqué aux KPI, tableaux et coordonnées WGS84.
 - **Interligne** : `1.5` en texte courant, `1.2` sur les titres.
