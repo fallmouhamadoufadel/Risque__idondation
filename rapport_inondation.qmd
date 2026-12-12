@@ -1,0 +1,637 @@
+---
+title: "Diagnostic territorial du risque d'inondation"
+subtitle: "Thiès, Mbour, Tivaouane et Khombole — Campagne 2025 (Rapport interactif autonome)"
+author: "Mouhamadou Fadel FALL · L3 Géomatique, Université Iba Der Thiam de Thiès"
+date: today
+lang: fr
+format:
+  html:
+    embed-resources: true
+    theme: none
+    css: rapport_style.css
+    toc: false
+    page-layout: full
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r setup}
+library(dplyr)
+library(jsonlite)
+library(leaflet)
+library(plotly)
+library(DT)
+library(htmlwidgets)
+
+# Lecture exclusive des sorties R existantes (aucune valeur écrite à la main ni estimée)
+base <- read.csv("Resultat/Phase7/base_finale.csv", fileEncoding = "UTF-8", stringsAsFactors = FALSE)
+journal <- read.csv("Resultat/Phase3/journal_nettoyage.csv", fileEncoding = "UTF-8", stringsAsFactors = FALSE)
+tests <- read.csv("Resultat/Phase5/bilan_tests.csv", fileEncoding = "UTF-8", stringsAsFactors = FALSE)
+inertie <- read.csv("Resultat/Phase6/inertie.csv", fileEncoding = "UTF-8", stringsAsFactors = FALSE)
+corr_mat <- read.csv("Resultat/Phase6/matrice_correlation.csv", fileEncoding = "UTF-8", stringsAsFactors = FALSE)
+moran_g <- read.csv("Resultat/Phase9/moran_global.csv", fileEncoding = "UTF-8", stringsAsFactors = FALSE)
+moran_l <- read.csv("Resultat/Phase9/moran_local.csv", fileEncoding = "UTF-8", stringsAsFactors = FALSE)
+index_cartes <- read.csv("Resultat/Phase8/index_cartes.csv", fileEncoding = "UTF-8", stringsAsFactors = FALSE)
+acpi <- read.csv("Resultat/Phase6/individus_coordonnees.csv", fileEncoding = "UTF-8", stringsAsFactors = FALSE)
+
+base$PC1 <- acpi$PC1[match(base$zone, acpi$zone)]
+base$PC2 <- acpi$PC2[match(base$zone, acpi$zone)]
+
+n_total <- nrow(base)
+n_p1 <- sum(base$priorite == "P1", na.rm = TRUE)
+n_p2 <- sum(base$priorite == "P2", na.rm = TRUE)
+n_p3 <- sum(base$priorite == "P3", na.rm = TRUE)
+n_doc <- sum(base$priorite == "À documenter", na.rm = TRUE)
+h_max <- max(base$hauteur_eau_cm, na.rm = TRUE)
+h_med <- median(base$hauteur_eau_cm, na.rm = TRUE)
+n_fort <- sum(base$risque_observe == "Fort", na.rm = TRUE)
+communes <- sort(unique(base$commune))
+
+inertie_12 <- round(sum(inertie$inertie_pct[1:2]), 1)
+moran_min_p_bh <- min(moran_g$p_corrigee, na.rm = TRUE)
+```
+
+```{=html}
+<meta name="color-scheme" content="light dark">
+<script>
+try {
+  const s = localStorage.getItem("rapport-theme");
+  if (s === "light" || s === "dark") {
+    document.documentElement.setAttribute("data-theme", s);
+    document.querySelector('meta[name="color-scheme"]').content = s;
+  }
+} catch {}
+</script>
+
+<header class="rapport-bandeau">
+  <div class="rapport-bandeau-inner">
+    <div>
+      <div class="rapport-meta">Thiès · Mbour · Tivaouane · Khombole · Campagne 2025</div>
+      <h1>Diagnostic territorial du risque d’inondation</h1>
+      <p>Rapport analytique et décisionnel produit sous R · Mouhamadou Fadel FALL (L3 Géomatique, UIDT Thiès)</p>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <button id="btn-theme" type="button" aria-label="Basculer entre le mode clair et le mode sombre">Mode sombre</button>
+      <button type="button" class="primaire no-print" onclick="window.print()">Exporter en PDF</button>
+    </div>
+  </div>
+</header>
+
+<div class="rapport-layout">
+  <nav class="nav-lat" aria-label="Navigation du rapport">
+    <h2>Sommaire</h2>
+    <ul>
+      <li><a href="#sec-resume">1. Résumé décisionnel</a></li>
+      <li><a href="#sec-methode">2. Données et méthode</a></li>
+      <li><a href="#sec-cartes">3. Cartes interactives</a></li>
+      <li><a href="#sec-regles">4. Règles de priorité</a></li>
+      <li><a href="#sec-diagnostic">5. Diagnostic statistique</a></li>
+      <li><a href="#sec-limites">6. Limites et recommandations</a></li>
+      <li><a href="#sec-annexes">7. Annexes et exports</a></li>
+    </ul>
+  </nav>
+
+  <main class="rapport-contenu">
+```
+
+```{=html}
+<section id="sec-resume" class="chapitre">
+  <h2>1. Résumé décisionnel</h2>
+  <div class="kpi-grille">
+    <div class="kpi-carte">
+      <b>`r n_total`</b>
+      <span>Zones étudiées (4 communes)</span>
+    </div>
+    <div class="kpi-carte">
+      <b>`r n_p1` (`r round(100 * n_p1 / n_total)` %)</b>
+      <span>Zones en priorité P1 (règle projet)</span>
+    </div>
+    <div class="kpi-carte">
+      <b>`r n_doc`</b>
+      <span>Zones sans mesure (à documenter)</span>
+    </div>
+    <div class="kpi-carte">
+      <b>`r format(round(h_max, 2), decimal.mark = ",")` cm</b>
+      <span>Hauteur d’eau maximale observée</span>
+    </div>
+  </div>
+
+  <p><strong>Conclusion synthétique :</strong> Sur les <strong>`r n_total` zones</strong> étudiées, <strong>`r n_p1` zones (`r round(100 * n_p1 / n_total)` %)</strong> relèvent de la priorité P1 (dont `r n_fort` dépassant 25 cm d’eau) et <strong>`r n_doc` zones</strong> restent sans mesure exploitable. Les écarts descriptifs montrent des hauteurs d’eau médianes plus élevées là où le drainage est mauvais (`r format(round(median(base$hauteur_eau_cm[base$drainage == "Mauvais"], na.rm=TRUE), 2), decimal.mark=",")` cm contre `r format(round(median(base$hauteur_eau_cm[base$drainage == "Bon"], na.rm=TRUE), 2), decimal.mark=",")` cm où il est bon), sans preuve de causalité. Aucune autocorrélation spatiale significative n’est détectée par le test de Moran global après correction (p corrigée ≥ `r format(round(moran_min_p_bh, 3), decimal.mark=",")`). Ce classement constitue un outil de hiérarchisation des visites de terrain à valider localement.</p>
+
+  <p class="note-tp"><strong>Avertissement méthodologique :</strong> Les données proviennent du sujet de travaux pratiques (L3 Géomatique) et n’ont pas fait l’objet d’une validation indépendante sur le terrain. Les zones sont figurées par des points, sans polygones d’emprise ni modèle numérique de terrain.</p>
+</section>
+```
+
+```{=html}
+<section id="sec-methode" class="chapitre">
+  <h2>2. Données et méthode</h2>
+  <p>Les données proviennent de trois fichiers sources : <code>zones.csv</code> (coordonnées et topographie de `r n_total` zones), <code>environnement.xlsx</code> (occupation du sol, drainage, hauteur d’eau, inondations, NDVI, imperméabilisation) et <code>pluie_mensuelle.txt</code> (pluviométrie mensuelle par commune). Aucune valeur manquante n’est imputée ni transformée en zéro.</p>
+
+  <h3>Chaîne de traitement sous R (9 phases reproductibles)</h3>
+  <ol class="etapes">
+    <li><b>1. Importation</b>Contrôle des colonnes et des types.</li>
+    <li><b>2. Jointures</b>Appariement par identifiant de zone.</li>
+    <li><b>3. Nettoyage</b>Doublons et hors-plage mis à NA et journalisés.</li>
+    <li><b>4. Description</b>Statistiques par commune et par variable.</li>
+    <li><b>5. Tests</b>Khi-deux, Spearman, Kendall, Mann-Whitney.</li>
+    <li><b>6. ACP</b>Analyse normée sur 7 variables quantitatives.</li>
+    <li><b>7. Priorisation</b>Règle P1 / P2 / P3 / À documenter.</li>
+    <li><b>8. Atlas &amp; Moran</b>90 planches PNG et autocorrélation spatiale.</li>
+  </ol>
+
+  <h3>Journal de nettoyage réel (`r nrow(journal)` interventions tracées)</h3>
+```
+
+```{r table-journal}
+datatable(
+  journal,
+  rownames = FALSE,
+  options = list(pageLength = 5, dom = "tip", language = list(search = "Filtrer :")),
+  caption = "Corrections appliquées lors de la Phase 3 (aucune valeur estimée)."
+)
+```
+
+```{=html}
+  <div class="interp-grille">
+    <div class="interp-bloc"><h4>Ce qu'on observe</h4><p>`r nrow(journal)` anomalies ont été détectées : 1 doublon exact supprimé et `r nrow(journal) - 1` valeurs physiquement impossibles retirées (mises à manquant).</p></div>
+    <div class="interp-bloc signifie"><h4>Ce que cela signifie</h4><p>Les statistiques suivantes reposent exclusivement sur des valeurs valides, avec des effectifs n qui varient selon les variables renseignées.</p></div>
+    <div class="interp-bloc reserve"><h4>Ce qu'on ne peut pas conclure</h4><p>La cohérence interne des plages physiques ne garantit pas l'exactitude des relevés sur le terrain.</p></div>
+  </div>
+</section>
+```
+
+```{=html}
+<section id="sec-cartes" class="chapitre">
+  <h2>3. Cartes interactives (localisations ponctuelles)</h2>
+  <p>Survolez un point pour lire ses mesures. Utilisez le contrôle de couches (en haut à droite) pour filtrer par priorité ou commune, ou les filtres ci-dessous.</p>
+  <div class="barre-controles no-print">
+    <label>Commune :
+      <select id="filtre-commune">
+        <option value="Toutes">Toutes (240)</option>
+        <option value="Khombole">Khombole</option>
+        <option value="Mbour">Mbour</option>
+        <option value="Thiès">Thiès</option>
+        <option value="Tivaouane">Tivaouane</option>
+      </select>
+    </label>
+    <label>Priorité :
+      <select id="filtre-priorite">
+        <option value="Toutes">Toutes</option>
+        <option value="P1">P1 — Prioritaire</option>
+        <option value="P2">P2 — Modérée</option>
+        <option value="P3">P3 — Faible</option>
+        <option value="À documenter">À documenter</option>
+      </select>
+    </label>
+    <span id="carte-statut" style="font-weight:600;color:var(--bleu-eau)"></span>
+  </div>
+```
+
+```{r carte-leaflet}
+pal_prio <- colorFactor(
+  palette = c("#d7191c", "#ff7f00", "#4daf4a", "#8a8f94"),
+  levels = c("P1", "P2", "P3", "À documenter")
+)
+
+etiquettes <- sprintf(
+  "<strong>%s (%s)</strong><br/>Priorité : %s | Risque : %s<br/>Hauteur : %s cm | Inondations : %s<br/>Drainage : %s",
+  base$zone,
+  base$commune,
+  base$priorite,
+  ifelse(is.na(base$risque_observe), "Non disponible", base$risque_observe),
+  ifelse(is.na(base$hauteur_eau_cm), "Non disponible", format(base$hauteur_eau_cm, decimal.mark = ",")),
+  ifelse(is.na(base$nb_inondations), "Non disponible", base$nb_inondations),
+  ifelse(is.na(base$drainage), "Non disponible", base$drainage)
+) %>% lapply(htmltools::HTML)
+
+m <- leaflet(base, height = 460) %>%
+  addTiles(group = "OpenStreetMap") %>%
+  addCircleMarkers(
+    lng = ~longitude, lat = ~latitude,
+    radius = 6,
+    color = "#ffffff", weight = 1.2,
+    fillColor = ~pal_prio(priorite), fillOpacity = 0.9,
+    label = etiquettes,
+    group = ~priorite
+  ) %>%
+  addLegend(
+    position = "bottomright",
+    pal = pal_prio,
+    values = ~factor(priorite, levels = c("P1", "P2", "P3", "À documenter")),
+    title = "Priorité (règle projet)",
+    opacity = 0.9
+  ) %>%
+  addScaleBar(position = "bottomleft", options = scaleBarOptions(imperial = FALSE))
+
+m <- onRender(m, "
+function(el, x) {
+  window._leafletMapRapport = this;
+  const allData = window.RAPPORT_ZONES || [];
+  const fg = L.layerGroup().addTo(this);
+  const cols = { 'P1': '#d7191c', 'P2': '#ff7f00', 'P3': '#4daf4a', 'À documenter': '#8a8f94' };
+  const fc = document.getElementById('filtre-commune');
+  const fp = document.getElementById('filtre-priorite');
+  const st = document.getElementById('carte-statut');
+
+  window._majCarteFiltres = function(customRules) {
+    const c = fc ? fc.value : 'Toutes';
+    const p = fp ? fp.value : 'Toutes';
+    fg.clearLayers();
+    let count = 0;
+    const pts = [];
+    allData.forEach(z => {
+      const prio = customRules ? customRules(z) : z.priorite;
+      if ((c === 'Toutes' || z.commune === c) && (p === 'Toutes' || prio === p)) {
+        count++;
+        pts.push([z.latitude, z.longitude]);
+        const mk = L.circleMarker([z.latitude, z.longitude], {
+          radius: 6, color: '#ffffff', weight: 1.2,
+          fillColor: cols[prio] || '#8a8f94', fillOpacity: 0.92
+        });
+        const h = z.hauteur_eau_cm == null ? 'Non disponible' : z.hauteur_eau_cm + ' cm';
+        mk.bindTooltip(z.zone + ' (' + z.commune + ') · ' + prio + ' · ' + h);
+        fg.addLayer(mk);
+      }
+    });
+    if (st) st.textContent = count + ' zone(s) affichée(s)';
+    if (pts.length) this.fitBounds(pts, { padding: [20, 20], maxZoom: 14 });
+  }.bind(this);
+
+  if (fc && fp) {
+    // Masque les couches R initiales dès qu'un filtre dynamique prend le relais
+    const clearInitial = () => {
+      this.eachLayer(l => { if (l instanceof L.CircleMarker && !fg.hasLayer(l)) this.removeLayer(l); });
+      window._majCarteFiltres(window._regleActive || null);
+    };
+    fc.addEventListener('change', clearInitial);
+    fp.addEventListener('change', clearInitial);
+  }
+}
+")
+m
+```
+
+```{=html}
+  <p style="margin-top:10px">
+    Légende textuelle :
+    <span class="badge-prio p1">P1 : Risque fort ou Modéré récurrent</span>
+    <span class="badge-prio p2">P2 : Risque modéré ou récurrent</span>
+    <span class="badge-prio p3">P3 : Risque faible</span>
+    <span class="badge-prio doc">À documenter : sans mesure</span>
+  </p>
+  <div class="interp-grille">
+    <div class="interp-bloc"><h4>Ce qu'on observe</h4><p>Les 240 points se répartissent en 4 grappes urbaines/périurbaines (60 zones par commune), avec des zones P1 présentes dans chaque commune.</p></div>
+    <div class="interp-bloc signifie"><h4>Ce que cela signifie</h4><p>Aucune commune n'est épargnée par les hauteurs d'eau élevées ; l'intervention doit être territorialisée à l'échelle des zones.</p></div>
+    <div class="interp-bloc reserve"><h4>Ce qu'on ne peut pas conclure</h4><p>La carte montre des points d'observation, pas les contours exacts des surfaces inondables.</p></div>
+  </div>
+</section>
+```
+
+```{=html}
+<section id="sec-regles" class="chapitre">
+  <h2>4. Règles de priorité (seuils réglables)</h2>
+  <p>Les seuils de hauteur d’eau par défaut (<strong>12 cm</strong> pour Modéré, <strong>25 cm</strong> pour Fort, et <strong>2 inondations</strong> pour récurrence) proviennent du sujet de TP. Déplacez les curseurs pour tester la sensibilité du classement et mettre à jour la carte ci-dessus.</p>
+
+  <div class="barre-controles no-print">
+    <label>Seuil Modéré (&gt; cm) : <strong id="val-modere">12</strong>
+      <input id="sl-modere" type="range" min="5" max="24" value="12" step="1">
+    </label>
+    <label>Seuil Fort (&gt; cm) : <strong id="val-fort">25</strong>
+      <input id="sl-fort" type="range" min="15" max="45" value="25" step="1">
+    </label>
+    <button id="btn-reset-seuils" type="button">Réinitialiser (12 / 25 cm)</button>
+  </div>
+
+  <div class="kpi-grille" id="kpi-regles">
+    <div class="kpi-carte"><b id="cnt-p1">`r n_p1`</b><span><span class="badge-prio p1">P1</span> Prioritaire</span></div>
+    <div class="kpi-carte"><b id="cnt-p2">`r n_p2`</b><span><span class="badge-prio p2">P2</span> Modérée</span></div>
+    <div class="kpi-carte"><b id="cnt-p3">`r n_p3`</b><span><span class="badge-prio p3">P3</span> Faible</span></div>
+    <div class="kpi-carte"><b id="cnt-doc">`r n_doc`</b><span><span class="badge-prio doc">À documenter</span> Sans mesure</span></div>
+  </div>
+</section>
+```
+
+```{=html}
+<section id="sec-diagnostic" class="chapitre">
+  <h2>5. Diagnostic statistique et spatial</h2>
+  <p>Chaque indicateur est accompagné de son effectif <em>n</em> et d'une lecture scientifique en trois temps. Une <em>p-valeur</em> mesure la compatibilité des données avec l'hypothèse d'absence d'effet ; une <em>corrélation</em> mesure une association linéaire ou monotone, jamais une causalité.</p>
+
+  <h3>5.1 Distribution des hauteurs d’eau et comparaison par drainage</h3>
+```
+
+```{r plotly-histo-drainage}
+p1_hist <- plot_ly(
+  data = filter(base, !is.na(hauteur_eau_cm)),
+  x = ~hauteur_eau_cm,
+  type = "histogram",
+  nbinsx = 12,
+  marker = list(color = "#0b6e99", line = list(color = "#ffffff", width = 1)),
+  name = "Zones"
+) %>% layout(
+  title = list(text = paste0("Distribution des hauteurs d'eau (n = ", sum(!is.na(base$hauteur_eau_cm)), ", médiane = ", round(h_med, 1), " cm)")),
+  xaxis = list(title = "Hauteur d'eau maximale (cm)"),
+  yaxis = list(title = "Nombre de zones"),
+  shapes = list(list(type = "line", x0 = h_med, x1 = h_med, y0 = 0, y1 = 1, yref = "paper", line = list(color = "#d7191c", dash = "dash", width = 2)))
+)
+
+p2_box <- plot_ly(
+  data = filter(base, !is.na(hauteur_eau_cm), !is.na(drainage)),
+  x = ~factor(drainage, levels = c("Bon", "Moyen", "Mauvais")),
+  y = ~hauteur_eau_cm,
+  color = ~drainage,
+  colors = c("Bon" = "#4daf4a", "Moyen" = "#ff7f00", "Mauvais" = "#d7191c"),
+  type = "box"
+) %>% layout(
+  title = "Hauteur d'eau selon la qualité du drainage",
+  xaxis = list(title = "Qualité du drainage"),
+  yaxis = list(title = "Hauteur d'eau (cm)"),
+  showlegend = FALSE
+)
+
+subplot(p1_hist, p2_box, nrows = 1, margin = 0.06, titleX = TRUE, titleY = TRUE)
+```
+
+```{=html}
+  <div class="interp-grille">
+    <div class="interp-bloc"><h4>Ce qu'on observe</h4><p>La distribution est asymétrique (médiane `r format(round(h_med, 1), decimal.mark=",")` cm, max `r format(round(h_max, 1), decimal.mark=",")` cm). Les zones à mauvais drainage ont une médiane plus haute (`r format(round(median(base$hauteur_eau_cm[base$drainage == "Mauvais"], na.rm=TRUE), 1), decimal.mark=",")` cm) que celles à bon drainage (`r format(round(median(base$hauteur_eau_cm[base$drainage == "Bon"], na.rm=TRUE), 1), decimal.mark=",")` cm).</p></div>
+    <div class="interp-bloc signifie"><h4>Ce que cela signifie</h4><p>Une minorité de zones concentre les hauteurs extrêmes ; le mauvais drainage est statistiquement associé à des niveaux d'eau plus importants.</p></div>
+    <div class="interp-bloc reserve"><h4>Ce qu'on ne peut pas conclure</h4><p>On ne peut pas affirmer que le mauvais drainage est la cause unique des inondations sans contrôler la topographie et l'exposition réelle.</p></div>
+  </div>
+
+  <h3>5.2 Analyse en Composantes Principales (ACP) et Corrélations</h3>
+  <p>L'ACP (méthode résumant plusieurs variables corrélées en axes synthétiques) porte sur 7 variables quantitatives. Les deux premiers axes expliquent <strong>`r format(inertie_12, decimal.mark=",")` %</strong> de la variance totale.</p>
+```
+
+```{r plotly-acp-corr}
+p_acp <- plot_ly(
+  data = filter(base, !is.na(PC1), !is.na(PC2)),
+  x = ~PC1, y = ~PC2,
+  color = ~priorite,
+  colors = c("P1" = "#d7191c", "P2" = "#ff7f00", "P3" = "#4daf4a", "À documenter" = "#8a8f94"),
+  text = ~paste0(zone, " (", commune, ")<br>Hauteur: ", hauteur_eau_cm, " cm"),
+  type = "scatter", mode = "markers",
+  marker = list(size = 8, opacity = 0.85)
+) %>% layout(
+  title = paste0("Plan des individus ACP (Axes 1-2 : ", inertie_12, " % d'inertie)"),
+  xaxis = list(title = paste0("Axe 1 (", round(inertie$inertie_pct[1], 1), " %)")),
+  yaxis = list(title = paste0("Axe 2 (", round(inertie$inertie_pct[2], 1), " %)"))
+)
+
+vars_corr <- names(corr_mat)[-1]
+z_corr <- as.matrix(corr_mat[, -1])
+p_heat <- plot_ly(
+  x = vars_corr, y = corr_mat[[1]], z = z_corr,
+  type = "heatmap",
+  zmin = -1, zmax = 1,
+  colorscale = list(c(0, "#d7191c"), c(0.5, "#ffffff"), c(1, "#0b6e99"))
+) %>% layout(title = "Matrice de corrélation (ACP)")
+
+subplot(p_acp, p_heat, nrows = 1, margin = 0.08, titleX = TRUE, titleY = TRUE)
+```
+
+```{=html}
+  <div class="interp-grille">
+    <div class="interp-bloc"><h4>Ce qu'on observe</h4><p>Les axes 1 et 2 captent `r format(inertie_12, decimal.mark=",")` % de l'information. L'imperméabilisation et le NDVI sont fortement corrélés négativement.</p></div>
+    <div class="interp-bloc signifie"><h4>Ce que cela signifie</h4><p>Les zones plus urbanisées (imperméables) présentent logiquement un couvert végétal (NDVI) réduit, mais plus de la moitié de la variance reste portée par les axes suivants.</p></div>
+    <div class="interp-bloc reserve"><h4>Ce qu'on ne peut pas conclure</h4><p>L'ACP est purement descriptive ; elle ne fournit pas un modèle prédictif du risque d'inondation.</p></div>
+  </div>
+
+  <h3>5.3 Autocorrélation spatiale (Moran global) et tests statistiques</h3>
+  <p>L'<em>indice I de Moran</em> mesure si des zones proches (6 plus proches voisins en UTM 28N, 999 permutations) se ressemblent davantage que par hasard. La <em>correction de Benjamini-Hochberg (BH)</em> limite les faux positifs lors de tests multiples.</p>
+```
+
+```{r table-moran}
+datatable(
+  moran_g %>% mutate(across(where(is.numeric), ~round(., 4))),
+  rownames = FALSE,
+  extensions = "Buttons",
+  options = list(dom = "Bfrtip", buttons = c("csv", "excel"), pageLength = 8),
+  caption = "Moran global par commune et variable (valeurs observées uniquement)."
+)
+```
+
+```{r table-tests}
+datatable(
+  tests %>% mutate(across(where(is.numeric), ~round(., 4))),
+  rownames = FALSE,
+  extensions = "Buttons",
+  options = list(dom = "Bfrtip", buttons = c("csv", "excel"), pageLength = 8),
+  caption = "Bilan des tests statistiques (Phases 5)."
+)
+```
+
+```{=html}
+  <div class="interp-grille">
+    <div class="interp-bloc"><h4>Ce qu'on observe</h4><p>Sur les 16 combinaisons commune × variable testées, aucune p-valeur corrigée (BH) n'est inférieure à 0,05 (minimum = `r format(round(moran_min_p_bh, 3), decimal.mark=",")`).</p></div>
+    <div class="interp-bloc signifie"><h4>Ce que cela signifie</h4><p>Aucune autocorrélation spatiale globale significative n'est détectée à l'échelle de ces 60 points par commune.</p></div>
+    <div class="interp-bloc reserve"><h4>Ce qu'on ne peut pas conclure</h4><p>L'absence de significativité sur un semis de points ne prouve pas l'absence d'organisation spatiale réelle (ruissellement, micro-topographie) sur le terrain.</p></div>
+  </div>
+</section>
+```
+
+```{=html}
+<section id="sec-limites" class="chapitre">
+  <h2>6. Limites et recommandations</h2>
+  <div class="interp-grille">
+    <div class="interp-bloc reserve">
+      <h4>Limites identifiées</h4>
+      <p>1) Données de TP non validées sur le terrain. 2) Représentation ponctuelle sans polygones ni MNT. 3) Seuils 12/25 cm et règles P1/P2/P3 pédagogiques et non normatifs. 4) Tests bivariés multiples sans correction globale.</p>
+    </div>
+    <div class="interp-bloc">
+      <h4>Recommandations opérationnelles</h4>
+      <p>1) Prioriser les visites de terrain sur les `r n_p1` zones P1 et compléter les `r n_doc` zones sans mesure (Z004, Z018). 2) Inspecter les ouvrages dans les secteurs à mauvais drainage. 3) Collecter un MNT, le réseau de drainage et les hauteurs datées.</p>
+    </div>
+  </div>
+</section>
+```
+
+```{=html}
+<section id="sec-annexes" class="chapitre">
+  <h2>7. Annexes : planches cartographiques et téléchargements</h2>
+  <p>Cliquez sur une planche clé ci-dessous pour l'agrandir (fenêtre modale accessible, fermeture par Échap ou clic extérieur). Le tableau liste l'ensemble des `r nrow(index_cartes)` planches produites sous R.</p>
+
+  <div class="barre-controles no-print">
+    <button type="button" class="primaire" onclick="telechargerCSV()">Télécharger base_finale.csv</button>
+    <button type="button" onclick="telechargerJSON()">Télécharger resultats.json</button>
+  </div>
+
+  <div class="atlas-grille">
+```
+
+```{r atlas-apercu, results='asis'}
+cles <- c(
+  "Resultat/Phase8/01_localisation/01_localisation_ensemble.png",
+  "Resultat/Phase8/02_hauteur_eau/02_hauteur_eau_ensemble.png",
+  "Resultat/Phase8/04_risque/04_risque_ensemble.png",
+  "Resultat/Phase8/05_priorite/05_priorite_ensemble.png",
+  "Resultat/Phase8/18_lisa/18_lisa_ensemble.png"
+)
+sub_idx <- index_cartes[index_cartes$fichier %in% cles, ]
+for (i in seq_len(nrow(sub_idx))) {
+  f <- sub_idx$fichier[i]
+  t <- paste(sub_idx$theme[i], "—", sub_idx$emprise[i])
+  cat(sprintf(
+    '<figure><img src="%s" alt="%s" tabindex="0" onclick="ouvrirPlanche(this.src, this.alt)" onkeydown="if(event.key===\'Enter\')ouvrirPlanche(this.src,this.alt)"><figcaption>%s</figcaption></figure>\n',
+    f, t, t
+  ))
+}
+```
+
+```{=html}
+  </div>
+
+  <h3>Catalogue complet des `r nrow(index_cartes)` planches cartographiques R</h3>
+```
+
+```{r table-atlas}
+datatable(
+  index_cartes,
+  rownames = FALSE,
+  options = list(pageLength = 10, dom = "frtip"),
+  caption = "Index complet des cartes produites en Phases 8 et 9."
+)
+```
+
+```{=html}
+</section>
+  </main>
+</div>
+
+<dialog id="modale-atlas" class="modale-rapport" closedby="any" aria-labelledby="modale-atlas-titre">
+  <div class="modale-head">
+    <h1 id="modale-atlas-titre">Planche cartographique</h1>
+    <form method="dialog"><button type="submit" value="fermer" autofocus>Fermer</button></form>
+  </div>
+  <div class="modale-body">
+    <img id="modale-atlas-img" alt="">
+  </div>
+</dialog>
+
+<script>
+window.RAPPORT_ZONES = `r jsonlite::toJSON(base, dataframe = "rows", na = "null", auto_unbox = TRUE)`;
+</script>
+
+<script>
+// Bascule clair / sombre synchronisée avec <meta name="color-scheme">
+(function() {
+  const btn = document.getElementById("btn-theme");
+  const meta = document.querySelector('meta[name="color-scheme"]');
+  const estSombre = () => {
+    const a = document.documentElement.getAttribute("data-theme");
+    if (a === "dark" || a === "light") return a === "dark";
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  };
+  const majBtn = () => { if (btn) btn.textContent = estSombre() ? "Mode clair" : "Mode sombre"; };
+  majBtn();
+  if (btn) btn.onclick = () => {
+    const cible = estSombre() ? "light" : "dark";
+    const sysDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    if (cible === (sysDark ? "dark" : "light")) {
+      document.documentElement.removeAttribute("data-theme");
+      try { localStorage.removeItem("rapport-theme"); } catch {}
+      if (meta) meta.content = "light dark";
+    } else {
+      document.documentElement.setAttribute("data-theme", cible);
+      try { localStorage.setItem("rapport-theme", cible); } catch {}
+      if (meta) meta.content = cible;
+    }
+    majBtn();
+  };
+})();
+
+// Indicateur de section active dans la navigation latérale
+(function() {
+  const links = [...document.querySelectorAll(".nav-lat a")];
+  const secs = links.map(a => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+  if ("IntersectionObserver" in window && secs.length) {
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          links.forEach(l => l.classList.toggle("actif", l.getAttribute("href") === "#" + e.target.id));
+        }
+      });
+    }, { rootMargin: "-20% 0px -65% 0px" });
+    secs.forEach(s => obs.observe(s));
+  }
+})();
+
+// Curseurs interactifs des seuils de priorité (P1/P2/P3/À documenter)
+(function() {
+  const sm = document.getElementById("sl-modere");
+  const sf = document.getElementById("sl-fort");
+  const vm = document.getElementById("val-modere");
+  const vf = document.getElementById("val-fort");
+  const reset = document.getElementById("btn-reset-seuils");
+  const data = window.RAPPORT_ZONES || [];
+
+  function recalculer() {
+    let m = Number(sm.value), f = Number(sf.value);
+    if (m >= f) { f = m + 1; sf.value = f; }
+    vm.textContent = m; vf.textContent = f;
+    const rule = z => {
+      const h = z.hauteur_eau_cm, n = z.nb_inondations;
+      if (h == null) return "À documenter";
+      const r = h > f ? "Fort" : h > m ? "Modéré" : "Faible";
+      const freq = n != null && n >= 2;
+      if (r === "Fort" || (r === "Modéré" && freq)) return "P1";
+      if (r === "Modéré" || freq) return "P2";
+      return "P3";
+    };
+    window._regleActive = rule;
+    const counts = { P1: 0, P2: 0, P3: 0, "À documenter": 0 };
+    data.forEach(z => counts[rule(z)]++);
+    document.getElementById("cnt-p1").textContent = counts.P1;
+    document.getElementById("cnt-p2").textContent = counts.P2;
+    document.getElementById("cnt-p3").textContent = counts.P3;
+    document.getElementById("cnt-doc").textContent = counts["À documenter"];
+    if (typeof window._majCarteFiltres === "function") {
+      if (window._leafletMapRapport) {
+        window._leafletMapRapport.eachLayer(l => { if (l instanceof L.CircleMarker) window._leafletMapRapport.removeLayer(l); });
+      }
+      window._majCarteFiltres(rule);
+    }
+  }
+  if (sm && sf) {
+    sm.oninput = sf.oninput = recalculer;
+    reset.onclick = () => { sm.value = 12; sf.value = 25; recalculer(); };
+  }
+})();
+
+// Modale native <dialog closedby="any"> + fallback clic extérieur
+const modAtlas = document.getElementById("modale-atlas");
+if (modAtlas) {
+  modAtlas.addEventListener("close", () => { modAtlas.returnValue = ""; });
+  if (!("closedBy" in HTMLDialogElement.prototype)) {
+    let out = false;
+    const hors = e => { const r = modAtlas.getBoundingClientRect(); return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom; };
+    modAtlas.addEventListener("pointerdown", e => { out = hors(e); });
+    modAtlas.addEventListener("pointerup", e => { if (out && hors(e)) modAtlas.close(); });
+  }
+}
+function ouvrirPlanche(src, alt) {
+  if (!modAtlas || typeof modAtlas.showModal !== "function") return;
+  document.getElementById("modale-atlas-titre").textContent = alt;
+  const img = document.getElementById("modale-atlas-img");
+  img.src = src; img.alt = alt;
+  modAtlas.showModal();
+}
+
+// Téléchargements autonomes hors-ligne (CSV / JSON)
+function telechargerCSV() {
+  const d = window.RAPPORT_ZONES || [];
+  if (!d.length) return;
+  const cols = Object.keys(d[0]);
+  const txt = [cols.join(";"), ...d.map(r => cols.map(c => `"${String(r[c] ?? "").replace(/"/g, '""')}"`).join(";"))].join("\r\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob(["\uFEFF" + txt], { type: "text/csv;charset=utf-8" }));
+  a.download = "base_finale.csv"; a.click(); URL.revokeObjectURL(a.href);
+}
+function telechargerJSON() {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(window.RAPPORT_ZONES || [], null, 2)], { type: "application/json" }));
+  a.download = "resultats.json"; a.click(); URL.revokeObjectURL(a.href);
+}
+</script>
+```

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Exploration territoriale : comparaison des communes, exploration bivariée, carte synchronisée, profils de zones et atlas des 90 planches R.">
+  <title>Exploration territoriale · Risque d’inondation</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%230b6e99%27/%3E%3Cpath d=%27M16 5c4 6 8 9.500 8 14a8 8 0 0 1-16 0c0-4.500 4-8 8-14z%27 fill=%27%23edae49%27/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="lib/leaflet.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="exploration.html">
+  <a class="lien-evitement" href="#contenu-principal">Aller au contenu</a>
+  <header class="site"></header>
+  <main class="page" id="contenu-principal">
+    <h2 class="titre-page">Exploration territoriale</h2>
+    <p class="chapo">Comparer les communes, croiser les variables environnementales en synchronisation avec la carte, comparer des profils de zones et consulter les 90 planches cartographiques produites sous R.</p>
+
+    <section class="bloc" aria-label="Filtres globaux">
+      <div class="barre-outils" style="margin-bottom:0">
+        <label>Commune <select id="f-commune"></select></label>
+        <label>Risque <select id="f-risque"></select></label>
+        <label>Priorité <select id="f-priorite"></select></label>
+        <label>Drainage <select id="f-drainage"></select></label>
+        <button id="f-reset" type="button">Réinitialiser</button>
+        <a id="expo-lien-decision" class="bouton" href="decision.html">Ouvrir dans Décision →</a>
+      </div>
+    </section>
+
+    <div id="expo-kpi" aria-live="polite"></div>
+
+    <div class="grille" style="margin-bottom:16px">
+      <section class="bloc" aria-label="Carte synchronisée">
+        <h2>Carte synchronisée (<span id="expo-compte">0</span>)</h2>
+        <p class="aide">Cliquez sur un point pour afficher son profil territorial ci-dessous.</p>
+        <div id="carte-expo" style="height:360px;border-radius:8px;border:1px solid var(--bordure)"></div>
+      </section>
+
+      <section class="bloc" aria-label="Comparaison des communes">
+        <h2>Risque observé par commune</h2>
+        <p class="aide">Effectifs observés par commune (les zones sans mesure restent classées « Non disponible »).</p>
+        <div id="expo-comp-graph"></div>
+      </section>
+    </div>
+
+    <section class="bloc" aria-label="Tableau comparatif des communes">
+      <h2>Tableau comparatif par commune</h2>
+      <p class="aide">Toutes les statistiques sont calculées uniquement sur les valeurs observées (sans imputer les valeurs manquantes à 0).</p>
+      <div id="expo-comp-table"></div>
+    </section>
+
+    <section class="bloc" aria-label="Exploration bivariée">
+      <h2>Exploration bivariée : <select id="expo-x" aria-label="Variable X"></select> / <select id="expo-y" aria-label="Variable Y"></select></h2>
+      <p class="aide">Nuage de points sur les cas complets pour les deux variables choisies. Association statistique, pas preuve de causalité.</p>
+      <div id="expo-nuage"></div>
+    </section>
+
+    <section class="bloc" aria-label="Profils territoriaux">
+      <h2>Comparateur de profils territoriaux</h2>
+      <p class="aide">Sélectionnez jusqu’à 4 zones (ou cliquez sur la carte) pour comparer leurs caractéristiques côte à côte.</p>
+      <div class="barre-outils">
+        <label>Ajouter une zone <select id="profil-ajout"></select></label>
+        <button id="profil-vider" type="button">Vider la comparaison</button>
+      </div>
+      <div id="expo-profils"></div>
+    </section>
+
+    <section class="bloc" id="docs" aria-label="Documents cartographiques R">
+      <h2>Documents cartographiques (planches R)</h2>
+      <p class="aide">Planches statiques produites en Phases 8 et 9 (titre, légende, échelle, nord). Source : Script/phase8_cartes.R &amp; phase9_analyse_spatiale_web.R.</p>
+      <div class="barre-outils">
+        <label>Thème <select id="doc-theme"></select></label>
+        <label>Emprise <select id="doc-emprise"></select></label>
+        <strong id="doc-compte" aria-live="polite"></strong>
+      </div>
+      <div class="galerie" id="doc-galerie"></div>
+    </section>
+
+    <dialog id="modale-carte" class="modale-plateforme" closedby="any" aria-labelledby="modale-carte-titre">
+      <div class="modale-entete">
+        <h1 id="modale-carte-titre">Planche cartographique</h1>
+        <form method="dialog">
+          <button type="submit" value="fermer" autofocus>Fermer</button>
+        </form>
+      </div>
+      <div class="modale-corps">
+        <img id="modale-carte-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E" alt="">
+        <p id="modale-carte-meta" class="aide" style="margin:0"></p>
+      </div>
+      <div class="modale-pied">
+        <a id="modale-carte-dl" class="bouton principal" href="#" download>Télécharger PNG</a>
+        <form method="dialog">
+          <button type="submit" value="fermer">Fermer (Échap)</button>
+        </form>
+      </div>
+    </dialog>
+  </main>
+  <footer class="site"></footer>
+  <script defer src="lib/leaflet.js"></script>
+  <script defer src="data/zones.js"></script>
+  <script defer src="data/couches.js"></script>
+  <script defer src="data/atlas.js"></script>
+  <script defer src="js/commun.js"></script>
+  <script defer src="js/config.js"></script>
+  <script defer src="js/regles.js"></script>
+  <script defer src="js/graphiques.js"></script>
+  <script defer src="js/exploration.js"></script>
+</body>
+</html>

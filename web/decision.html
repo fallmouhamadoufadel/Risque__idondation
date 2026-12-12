@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Carte de décision : filtrer les zones à risque d'inondation, ajuster les règles de priorité, consulter la fiche d'une zone et exporter la sélection.">
+  <title>Décision : carte et priorités · Risque d’inondation</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%230b6e99%27/%3E%3Cpath d=%27M16 5c4 6 8 9.500 8 14a8 8 0 0 1-16 0c0-4.500 4-8 8-14z%27 fill=%27%23edae49%27/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="lib/leaflet.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="decision.html">
+  <a class="lien-evitement" href="#contenu-principal">Aller au contenu</a>
+  <header class="site"></header>
+  <main class="decision" id="contenu-principal">
+    <aside id="panneau" aria-label="Filtres">
+      <h2>Vues rapides</h2>
+      <p class="aide">Un clic applique une sélection prête à l’emploi.</p>
+      <div id="vues"></div>
+      <h2>Filtres</h2>
+      <input type="search" id="recherche" placeholder="Zone ou commune (ex. Z067, Mbour)" aria-label="Rechercher une zone ou commune">
+      <div id="filtres"></div>
+      <details id="bloc-regles">
+        <summary>Règles de priorité (modifiables) <button type="button" class="toggletip-btn" interestfor="tip-regles" popovertarget="tip-regles" popovertargetaction="show" aria-label="Précision sur les règles de priorité">?</button></summary>
+        <div id="tip-regles" popover="hint" class="info-bulle-native">Seuils pédagogiques du sujet (12 cm et 25 cm, récurrence ≥ 2). Modifiables pour tester la sensibilité du classement P1/P2/P3 ; ne constituent pas une norme officielle.</div>
+        <p class="aide">Les seuils recalculent immédiatement risque et priorité (règle indicative du projet, non normative).</p>
+        <div id="regles"></div>
+      </details>
+      <button id="reinitialiser" type="button">Réinitialiser tout</button>
+    </aside>
+    <section id="contenu" aria-label="Carte et tableau des zones">
+      <div id="alerte-selection" class="note" role="status" hidden></div>
+      <div id="chips-filtres" class="chips-actifs" aria-live="polite"></div>
+      <div id="indicateurs" aria-live="polite"></div>
+      <div class="barre-outils" style="margin-bottom:4px">
+        <label id="choix-theme">Type de carte <select id="theme"></select></label>
+        <span class="aide" style="margin:0">Points = localisations de zones (sans polygones d'emprise)</span>
+      </div>
+      <div id="carte" role="region" aria-label="Carte interactive des zones"></div>
+      <div id="barre">
+        <strong id="compte" aria-live="polite"></strong>
+        <span id="partage">
+          <span id="etat-lien" role="status"></span>
+          <button id="copier-lien" type="button">Copier le lien</button>
+          <button id="exporter-geojson" type="button">Exporter GeoJSON</button>
+          <button id="exporter" type="button" class="principal">Exporter CSV</button>
+        </span>
+      </div>
+      <div id="tableau"></div>
+    </section>
+    <aside id="fiche" aria-label="Fiche de la zone">
+      <h2>Fiche zone</h2>
+      <p class="aide">Cliquez sur un point de la carte ou une ligne du tableau pour afficher le détail des observations, l’explication de la priorité et les pistes d’action.</p>
+    </aside>
+  </main>
+  <footer class="site"></footer>
+  <script defer src="lib/leaflet.js"></script>
+  <script defer src="data/zones.js"></script>
+  <script defer src="data/couches.js"></script>
+  <script defer src="js/commun.js"></script>
+  <script defer src="js/config.js"></script>
+  <script defer src="js/regles.js"></script>
+  <script defer src="js/vues.js"></script>
+  <script defer src="js/filtres.js"></script>
+  <script defer src="js/themes.js"></script>
+  <script defer src="js/carte.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>

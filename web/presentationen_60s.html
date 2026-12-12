@@ -4,41 +4,49 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vidéo de synthèse · Risque d’inondation (60 s)</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%23102B46%27/%3E%3Cpath d=%27M16 5c4 6 8 9.500 8 14a8 8 0 0 1-16 0c0-4.500 4-8 8-14z%27 fill=%27%2327C6B5%27/%3E%3C/svg%3E">
 <style>
+@font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:400;font-display:swap;src:url("lib/fonts/ibm-plex-sans-400.woff2") format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:600;font-display:swap;src:url("lib/fonts/ibm-plex-sans-600.woff2") format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:700;font-display:swap;src:url("lib/fonts/ibm-plex-sans-700.woff2") format("woff2")}
 :root{--b9:#0b3c5d;--b7:#0b6e99;--b1:#e8f1f6;--am:#edae49;--p1:#d7191c;--p2:#ff7f00;--p3:#4daf4a;--p0:#8a8f94;--tx:#1a2530}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;background:#06202f;overflow:hidden;font-family:"Segoe UI",Inter,system-ui,Roboto,Arial,sans-serif}
+html,body{height:100%;background:#06202f;overflow:hidden;font-family:"IBM Plex Sans","Segoe UI",system-ui,sans-serif}
 #stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:center;overflow:hidden;color:#fff;
-  background:radial-gradient(1100px 700px at 20% 0%,#0f5a86 0%,#0b3c5d 55%,#082c44 100%)}
+  background:
+    radial-gradient(850px 520px at 82% 10%,rgba(39,198,181,.10),transparent 62%),
+    radial-gradient(1100px 700px at 16% 0%,#17658c 0%,#0b3c5d 54%,#082c44 100%);
+  isolation:isolate}
+button,a,[role="button"]{-webkit-tap-highlight-color:transparent}
+button:focus-visible,[role="button"]:focus-visible{outline:3px solid var(--am);outline-offset:4px}
 body.render #stage{left:0;top:0;transform:none!important}
-.grid{position:absolute;inset:0;opacity:.07;background-image:linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px);background-size:64px 64px}
 .scene{position:absolute;inset:0;opacity:0;pointer-events:none}
-.zone{position:absolute;left:70px;right:70px;top:120px;bottom:130px}
+.zone{position:absolute;left:70px;right:70px;top:112px;bottom:124px}
 #tag{position:absolute;left:70px;top:44px;font-size:15px;letter-spacing:.18em;text-transform:uppercase;color:var(--am);font-weight:700}
-#tag b{display:inline-block;margin-right:12px;background:var(--am);color:var(--b9);border-radius:6px;padding:2px 9px}
-#brand{position:absolute;right:70px;top:44px;font-size:14px;opacity:.7;letter-spacing:.04em}
-h2.t{font-size:40px;font-weight:700;line-height:1.1;margin-bottom:6px}
-p.s{font-size:20px;opacity:.82}
+#tag b{display:inline-flex;align-items:center;justify-content:center;margin-right:12px;width:34px;height:34px;background:var(--am);color:var(--b9);border-radius:50%;letter-spacing:0}
+#brand{position:absolute;right:70px;top:44px;font-size:14px;opacity:.85;letter-spacing:.04em}
+h2.t{font-size:42px;font-weight:700;line-height:1.1;margin-bottom:8px;letter-spacing:-.02em}
+p.s{font-size:20px;line-height:1.35;color:rgba(255,255,255,.82)}
 #cap{position:absolute;left:0;right:0;bottom:44px;text-align:center;padding:0 110px;font-size:24px;line-height:1.4;font-weight:500;opacity:0;text-wrap:balance}
-#cap span{background:rgba(4,22,34,.72);padding:8px 20px;border-radius:10px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+#cap span{background:rgba(4,22,34,.82);border:1px solid rgba(255,255,255,.10);padding:8px 20px;border-radius:10px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 #bar{position:absolute;left:0;right:0;bottom:0;height:6px;background:rgba(255,255,255,.14)}
 #bar i{display:block;height:100%;width:0;background:var(--am)}
 /* titre */
 #s1 .zone{top:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 #s1 svg{width:92px;height:92px;margin-bottom:26px}
-#s1 h1{font-size:60px;line-height:1.1;font-weight:800;max-width:980px}
-#s1 .sub{font-size:26px;margin-top:20px;opacity:.9}
+#s1 h1{font-size:60px;line-height:1.08;font-weight:700;max-width:980px;letter-spacing:-.035em;text-wrap:balance}
+#s1 .sub{font-size:26px;margin-top:20px;opacity:.95}
 #s1 .rule{width:120px;height:4px;background:var(--am);border-radius:2px;margin:26px auto 0}
-#s1 .auth{position:absolute;bottom:135px;left:0;right:0;font-size:17px;opacity:.7}
+#s1 .auth{position:absolute;bottom:135px;left:0;right:0;font-size:17px;opacity:.85}
 /* cartes KPI */
-.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:34px}
-.kpi{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:26px 22px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:30px}
+.kpi{background:rgba(255,255,255,.075);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:24px 22px}
 .kpi b{display:block;font-size:64px;line-height:1;font-weight:800;color:var(--am);font-variant-numeric:tabular-nums}
-.kpi span{display:block;margin-top:12px;font-size:19px;opacity:.9}
-.banner{margin-top:34px;background:var(--b1);color:var(--b9);border-left:6px solid var(--am);border-radius:10px;padding:18px 24px;font-size:22px;font-weight:600}
+.kpi span{display:block;margin-top:12px;font-size:18px;line-height:1.25;color:rgba(255,255,255,.88)}
+.banner{margin-top:28px;background:var(--b1);color:var(--b9);border:1px solid rgba(255,255,255,.28);border-radius:12px;padding:18px 24px;font-size:21px;font-weight:600}
 /* pipeline */
-.pipe{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
-.step{display:flex;align-items:center;gap:16px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:24px 20px}
+.pipe{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}
+.step{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.075);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:19px 18px;min-height:82px}
 .step i{flex:none;width:42px;height:42px;border-radius:50%;background:var(--am);color:var(--b9);font-style:normal;font-weight:800;font-size:20px;display:flex;align-items:center;justify-content:center}
 .step b{font-size:23px;display:block}.step small{font-size:16px;opacity:.78}
 .note{margin-top:26px;font-size:21px;opacity:.92}
@@ -49,11 +57,11 @@ p.s{font-size:20px;opacity:.82}
 .ticks{position:relative;height:28px;font-size:15px;opacity:.85}
 .ticks span{position:absolute;transform:translateX(-50%);top:6px;white-space:nowrap}.ticks span:last-child{transform:translateX(-100%)}.ticks span:first-child{transform:none}
 .rules{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:26px}
-.rule{display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.08);border-radius:12px;padding:20px 18px;font-size:20px;line-height:1.3}
+.rule{display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.075);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:18px 16px;font-size:19px;line-height:1.3}
 .rule u{flex:none;text-decoration:none;font-weight:800;border-radius:8px;padding:3px 10px;color:#fff;font-size:17px;min-width:44px;text-align:center}
 /* carte */
 .map{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.pan{background:#f4f7f9;border-radius:12px;padding:8px 10px;color:var(--tx);height:232px}
+.pan{background:#f4f7f9;border:1px solid #dce6ed;border-radius:12px;padding:8px 10px;color:var(--tx);height:232px}
 .pan h4{font-size:15px;display:flex;justify-content:space-between;color:var(--b9)}
 .pan h4 span{font-weight:500;color:#52616d}
 .pan svg{width:100%;height:196px;display:block}
@@ -64,15 +72,21 @@ p.s{font-size:20px;opacity:.82}
 .brow .l b{font-variant-numeric:tabular-nums}
 .brow .tr{height:26px;background:rgba(255,255,255,.12);border-radius:7px;overflow:hidden}
 .brow .tr i{display:block;height:100%;width:0;border-radius:7px}
+/* captures interface */
+.screens{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:24px;align-items:start}
+.screen{background:rgba(255,255,255,.075);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:12px;transition:transform .2s,box-shadow .2s}
+.screen:hover{transform:translateY(-4px)}
+.screen img{width:100%;height:310px;object-fit:cover;object-position:top;border-radius:8px;display:block;background:#f6f8fa}
+.screen figcaption{margin-top:10px;font-size:17px;font-weight:600;color:#fff;text-align:center}
 /* diag */
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:30px}
-.card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:26px 22px;min-height:290px}
+.card{background:rgba(255,255,255,.075);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:24px 22px;min-height:290px}
 .card h5{font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--am);margin-bottom:16px}
 .card b{display:block;font-size:56px;font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums}
 .card p{margin-top:14px;font-size:19px;line-height:1.35;opacity:.9}
 /* conclusion */
 .two{display:grid;grid-template-columns:1.15fr 1fr;gap:26px;margin-top:26px}
-.col{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:26px 28px;min-height:250px}
+.col{background:rgba(255,255,255,.075);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:24px 28px;min-height:250px}
 .col h5{font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--am);margin-bottom:12px}
 .col li{list-style:none;font-size:22px;line-height:1.3;margin:16px 0;padding-left:26px;position:relative}
 .col li:before{content:"";position:absolute;left:0;top:8px;width:11px;height:11px;border-radius:50%;background:var(--am)}
@@ -80,15 +94,18 @@ p.s{font-size:20px;opacity:.82}
 .chips{display:flex;gap:12px;margin-top:30px}
 .chip{background:var(--am);color:var(--b9);font-weight:700;border-radius:999px;padding:9px 20px;font-size:18px}
 /* lecture */
-#play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(4,22,34,.35);cursor:pointer;z-index:9}
-#play span{width:120px;height:120px;border-radius:50%;background:var(--am);display:flex;align-items:center;justify-content:center}
+#play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(4,22,34,.35);cursor:pointer;z-index:9;border:0;color:inherit}
+#play span{width:120px;height:120px;border-radius:50%;background:var(--am);display:flex;align-items:center;justify-content:center;transition:transform .18s cubic-bezier(.2,0,0,1),background .18s}
+#play:hover span{transform:scale(1.04);background:#f3bd62}
+#audio-btn{position:absolute;right:70px;bottom:14px;z-index:10;min-height:34px;background:rgba(16,43,70,.88);color:#fff;border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:6px 14px;font-size:13px;font-family:inherit;font-weight:600;cursor:pointer;transition:background .16s,border-color .16s}
+#audio-btn:hover{background:#0b3c5d;border-color:rgba(255,255,255,.48)}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition-duration:.01ms!important}}
 #play svg{width:50px;height:50px;margin-left:8px}
 body.render #play{display:none}
 </style>
 </head>
 <body>
 <div id="stage">
-  <div class="grid"></div>
   <div id="tag"></div><div id="brand">Risque d’inondation · campagne 2025</div>
 
   <div class="scene" id="s1"><div class="zone">
@@ -100,7 +117,7 @@ body.render #play{display:none}
   </div></div>
 
   <div class="scene" id="s2"><div class="zone">
-    <h2 class="t">Les données</h2><p class="s">Quatre secteurs, une campagne de terrain, des mesures réelles</p>
+    <h2 class="t">Les données</h2><p class="s">Quatre communes, campagne 2025, données issues du sujet de TP</p>
     <div class="kpis" id="kpis"></div>
     <div class="banner" id="ban">Aucune donnée simulée ni imputée : une valeur invalide devient « manquante ».</div>
   </div></div>
@@ -123,18 +140,26 @@ body.render #play{display:none}
   </div></div>
 
   <div class="scene" id="s6"><div class="zone">
+    <h2 class="t">L’interface de décision</h2><p class="s">Carte filtrable, fiche détaillée, tableau triable et exports</p>
+    <div class="screens" id="screens">
+      <figure class="screen" id="sc1"><img src="assets/captures/decision_carte_filtres.png" alt="Carte interactive et filtres"><figcaption>1. Carte interactive et filtres en cascade</figcaption></figure>
+      <figure class="screen" id="sc2"><img src="assets/captures/decision_tableau_export.png" alt="Tableau triable et exports"><figcaption>2. Tableau triable, fiche zone et export CSV/GeoJSON</figcaption></figure>
+    </div>
+  </div></div>
+
+  <div class="scene" id="s7"><div class="zone">
     <h2 class="t">Le diagnostic spatial</h2><p class="s">Ce que les statistiques permettent — et ne permettent pas — de conclure</p>
     <div class="cards" id="cards"></div>
   </div></div>
 
-  <div class="scene" id="s7"><div class="zone">
+  <div class="scene" id="s8"><div class="zone">
     <h2 class="t">Conclusion</h2><p class="s">Un outil pour hiérarchiser les visites de terrain</p>
     <div class="two">
-      <div class="col" id="c1"><h5>À retenir</h5><ul>
+      <div class="col" id="c1"><h3>À retenir</h3><ul>
         <li>110 zones sur 240 en priorité P1 : visites de terrain à programmer</li>
         <li>2 zones sans mesure : à documenter</li>
         <li>Seuils modifiables dans le tableau de bord</li></ul></div>
-      <div class="col lim" id="c2"><h5>Limites</h5><ul>
+      <div class="col lim" id="c2"><h3>Limites</h3><ul>
         <li>Données du sujet de TP, non validées sur le terrain</li>
         <li>Zones figurées par des points, sans polygones</li>
         <li>Règles à valider avec les gestionnaires</li></ul></div>
@@ -144,7 +169,8 @@ body.render #play{display:none}
 
   <div id="cap"><span id="capt"></span></div>
   <div id="bar"><i id="bari"></i></div>
-  <div id="play"><span><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" fill="#0b3c5d"/></svg></span></div>
+  <button id="play" type="button" aria-label="Lancer la présentation avec narration audio"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z" fill="#0b3c5d"/></svg></span></button>
+  <button id="audio-btn" type="button" aria-pressed="true" title="Activer ou couper la narration">Audio : activé</button>
 </div>
 <script>
 const Z=[{"c":"Thiès","x":-16.92979,"y":14.79878,"h":19.08,"n":0},{"c":"Thiès","x":-16.90648,"y":14.80438,"h":18.72,"n":1},{"c":"Thiès","x":-16.92959,"y":14.77203,"h":19.65,"n":1},{"c":"Thiès","x":-16.93343,"y":14.76541,"h":null,"n":null},{"c":"Thiès","x":-16.94268,"y":14.78674,"h":13.05,"n":0},{"c":"Thiès","x":-16.92115,"y":14.80477,"h":22.65,"n":2},{"c":"Thiès","x":-16.92612,"y":14.79813,"h":17.26,"n":2},{"c":"Thiès","x":-16.94592,"y":14.80088,"h":0,"n":1},{"c":"Thiès","x":-16.91832,"y":14.78476,"h":3.42,"n":0},{"c":"Thiès","x":-16.92197,"y":14.77571,"h":37.39,"n":2},{"c":"Thiès","x":-16.93572,"y":14.79171,"h":28.49,"n":5},{"c":"Thiès","x":-16.95763,"y":14.77407,"h":10.47,"n":1},{"c":"Thiès","x":-16.93298,"y":14.80219,"h":20.64,"n":1},{"c":"Thiès","x":-16.95754,"y":14.77367,"h":27.27,"n":2},{"c":"Thiès","x":-16.95369,"y":14.77875,"h":43.41,"n":6},{"c":"Thiès","x":-16.93387,"y":14.79035,"h":13.03,"n":5},{"c":"Thiès","x":-16.95331,"y":14.78928,"h":18.86,"n":3},{"c":"Thiès","x":-16.94251,"y":14.79544,"h":null,"n":null},{"c":"Thiès","x":-16.92133,"y":14.78663,"h":0.04,"n":0},{"c":"Thiès","x":-16.94067,"y":14.81261,"h":0,"n":0},{"c":"Thiès","x":-16.90226,"y":14.80832,"h":0,"n":0},{"c":"Thiès","x":-16.90679,"y":14.81043,"h":28.09,"n":4},{"c":"Thiès","x":-16.92525,"y":14.79698,"h":12.43,"n":0},{"c":"Thiès","x":-16.90397,"y":14.79728,"h":6.25,"n":1},{"c":"Thiès","x":-16.90948,"y":14.79589,"h":13.47,"n":4},{"c":"Thiès","x":-16.9401,"y":14.78649,"h":0,"n":1},{"c":"Thiès","x":-16.91609,"y":14.78041,"h":44.61,"n":10},{"c":"Thiès","x":-16.95024,"y":14.79496,"h":4.56,"n":0},{"c":"Thiès","x":-16.91971,"y":14.76443,"h":15.77,"n":1},{"c":"Thiès","x":-16.9305,"y":14.76345,"h":6.96,"n":0},{"c":"Thiès","x":-16.95694,"y":14.80895,"h":9.88,"n":1},{"c":"Thiès","x":-16.94259,"y":14.76555,"h":24.95,"n":3},{"c":"Thiès","x":-16.90461,"y":14.79134,"h":14.72,"n":2},{"c":"Thiès","x":-16.94027,"y":14.7962,"h":25.96,"n":2},{"c":"Thiès","x":-16.94776,"y":14.77373,"h":21.49,"n":3},{"c":"Thiès","x":-16.94742,"y":14.81133,"h":3.14,"n":1},{"c":"Thiès","x":-16.93116,"y":14.7733,"h":26.38,"n":3},{"c":"Thiès","x":-16.9109,"y":14.81072,"h":36.29,"n":3},{"c":"Thiès","x":-16.91562,"y":14.80418,"h":25.04,"n":3},{"c":"Thiès","x":-16.93352,"y":14.77603,"h":30.1,"n":5},{"c":"Thiès","x":-16.94624,"y":14.77118,"h":21.63,"n":4},{"c":"Thiès","x":-16.9553,"y":14.78009,"h":0.59,"n":1},{"c":"Thiès","x":-16.93208,"y":14.7845,"h":0,"n":0},{"c":"Thiès","x":-16.91245,"y":14.7763,"h":28.56,"n":2},{"c":"Thiès","x":-16.9172,"y":14.81689,"h":0,"n":0},{"c":"Thiès","x":-16.9351,"y":14.77543,"h":16.27,"n":2},{"c":"Thiès","x":-16.92472,"y":14.80782,"h":30.4,"n":2},{"c":"Thiès","x":-16.93355,"y":14.77163,"h":13.08,"n":2},{"c":"Thiès","x":-16.9256,"y":14.81588,"h":0,"n":0},{"c":"Thiès","x":-16.92902,"y":14.77521,"h":0,"n":0},{"c":"Thiès","x":-16.91991,"y":14.78578,"h":6.19,"n":1},{"c":"Thiès","x":-16.92957,"y":14.79316,"h":12.51,"n":1},{"c":"Thiès","x":-16.90544,"y":14.76953,"h":10.6,"n":2},{"c":"Thiès","x":-16.93401,"y":14.80708,"h":16.19,"n":2},{"c":"Thiès","x":-16.95698,"y":14.77786,"h":26.43,"n":2},{"c":"Thiès","x":-16.9447,"y":14.79266,"h":8.42,"n":0},{"c":"Thiès","x":-16.92997,"y":14.79267,"h":24.32,"n":1},{"c":"Thiès","x":-16.92774,"y":14.79553,"h":45.03,"n":4},{"c":"Thiès","x":-16.92708,"y":14.76604,"h":11.66,"n":0},{"c":"Thiès","x":-16.91804,"y":14.77214,"h":6.55,"n":1},{"c":"Mbour","x":-16.97254,"y":14.40174,"h":0,"n":1},{"c":"Mbour","x":-16.95082,"y":14.40933,"h":37.11,"n":2},{"c":"Mbour","x":-16.94865,"y":14.40086,"h":34.6,"n":3},{"c":"Mbour","x":-16.96494,"y":14.44274,"h":14.36,"n":5},{"c":"Mbour","x":-16.96544,"y":14.4207,"h":9.88,"n":2},{"c":"Mbour","x":-16.97787,"y":14.42666,"h":36.6,"n":1},{"c":"Mbour","x":-16.96479,"y":14.41232,"h":46.59,"n":8},{"c":"Mbour","x":-16.94404,"y":14.40794,"h":23.81,"n":3},{"c":"Mbour","x":-16.93724,"y":14.42017,"h":24.93,"n":1},{"c":"Mbour","x":-16.95479,"y":14.40891,"h":28.38,"n":1},{"c":"Mbour","x":-16.97116,"y":14.41157,"h":9.26,"n":1},{"c":"Mbour","x":-16.94985,"y":14.41745,"h":32.43,"n":5},{"c":"Mbour","x":-16.94664,"y":14.42031,"h":3.08,"n":1},{"c":"Mbour","x":-16.96934,"y":14.4461,"h":0,"n":0},{"c":"Mbour","x":-16.94183,"y":14.40509,"h":22.83,"n":4},{"c":"Mbour","x":-16.98372,"y":14.41935,"h":28.98,"n":4},{"c":"Mbour","x":-16.98723,"y":14.40111,"h":19.38,"n":1},{"c":"Mbour","x":-16.98098,"y":14.41192,"h":27.88,"n":2},{"c":"Mbour","x":-16.97914,"y":14.43171,"h":41.66,"n":2},{"c":"Mbour","x":-16.93891,"y":14.40245,"h":8.73,"n":2},{"c":"Mbour","x":-16.96418,"y":14.42438,"h":9.7,"n":0},{"c":"Mbour","x":-16.97253,"y":14.41551,"h":9.76,"n":1},{"c":"Mbour","x":-16.96395,"y":14.39583,"h":32.55,"n":4},{"c":"Mbour","x":-16.96585,"y":14.44334,"h":22.94,"n":0},{"c":"Mbour","x":-16.97105,"y":14.41534,"h":20.01,"n":4},{"c":"Mbour","x":-16.98015,"y":14.4353,"h":13.28,"n":2},{"c":"Mbour","x":-16.95132,"y":14.41549,"h":5.37,"n":0},{"c":"Mbour","x":-16.98022,"y":14.44357,"h":40.11,"n":6},{"c":"Mbour","x":-16.94467,"y":14.40871,"h":0,"n":0},{"c":"Mbour","x":-16.9766,"y":14.41527,"h":35.11,"n":3},{"c":"Mbour","x":-16.94712,"y":14.43395,"h":25.68,"n":2},{"c":"Mbour","x":-16.94299,"y":14.41157,"h":22.74,"n":0},{"c":"Mbour","x":-16.98085,"y":14.41269,"h":37.17,"n":5},{"c":"Mbour","x":-16.983,"y":14.44667,"h":18.15,"n":4},{"c":"Mbour","x":-16.93498,"y":14.423,"h":22.35,"n":2},{"c":"Mbour","x":-16.96206,"y":14.43021,"h":0,"n":0},{"c":"Mbour","x":-16.95275,"y":14.42773,"h":24.15,"n":1},{"c":"Mbour","x":-16.98653,"y":14.43768,"h":0,"n":0},{"c":"Mbour","x":-16.97232,"y":14.4395,"h":10.36,"n":1},{"c":"Mbour","x":-16.9597,"y":14.42341,"h":23.28,"n":1},{"c":"Mbour","x":-16.93851,"y":14.40893,"h":0.48,"n":0},{"c":"Mbour","x":-16.97272,"y":14.39428,"h":14.66,"n":1},{"c":"Mbour","x":-16.94468,"y":14.42617,"h":15.77,"n":1},{"c":"Mbour","x":-16.95097,"y":14.43754,"h":10.98,"n":0},{"c":"Mbour","x":-16.98141,"y":14.41733,"h":0,"n":0},{"c":"Mbour","x":-16.9715,"y":14.40193,"h":12.28,"n":1},{"c":"Mbour","x":-16.97459,"y":14.40858,"h":33.42,"n":0},{"c":"Mbour","x":-16.9632,"y":14.42054,"h":20.11,"n":1},{"c":"Mbour","x":-16.95247,"y":14.43815,"h":9.85,"n":1},{"c":"Mbour","x":-16.96371,"y":14.40231,"h":16.51,"n":1},{"c":"Mbour","x":-16.97422,"y":14.42605,"h":7.08,"n":0},{"c":"Mbour","x":-16.9491,"y":14.43366,"h":16.43,"n":1},{"c":"Mbour","x":-16.9553,"y":14.4435,"h":0,"n":0},{"c":"Mbour","x":-16.95893,"y":14.39934,"h":36.53,"n":5},{"c":"Mbour","x":-16.95697,"y":14.44298,"h":3.07,"n":1},{"c":"Mbour","x":-16.97548,"y":14.42547,"h":28.66,"n":4},{"c":"Mbour","x":-16.94996,"y":14.43437,"h":13.99,"n":4},{"c":"Mbour","x":-16.96626,"y":14.39595,"h":20.76,"n":3},{"c":"Mbour","x":-16.9676,"y":14.42033,"h":37.8,"n":3},{"c":"Mbour","x":-16.97949,"y":14.42661,"h":30.46,"n":2},{"c":"Tivaouane","x":-16.8046,"y":14.93959,"h":39.47,"n":2},{"c":"Tivaouane","x":-16.80427,"y":14.94632,"h":0,"n":0},{"c":"Tivaouane","x":-16.81891,"y":14.95293,"h":0,"n":0},{"c":"Tivaouane","x":-16.78993,"y":14.95283,"h":14.46,"n":0},{"c":"Tivaouane","x":-16.79073,"y":14.92531,"h":0,"n":0},{"c":"Tivaouane","x":-16.83181,"y":14.94674,"h":35.73,"n":5},{"c":"Tivaouane","x":-16.79912,"y":14.93458,"h":0,"n":0},{"c":"Tivaouane","x":-16.81592,"y":14.97246,"h":0,"n":1},{"c":"Tivaouane","x":-16.78212,"y":14.97569,"h":0,"n":0},{"c":"Tivaouane","x":-16.82534,"y":14.9392,"h":43.73,"n":2},{"c":"Tivaouane","x":-16.82224,"y":14.93249,"h":0,"n":0},{"c":"Tivaouane","x":-16.81323,"y":14.93488,"h":17.42,"n":3},{"c":"Tivaouane","x":-16.8229,"y":14.9488,"h":44.63,"n":6},{"c":"Tivaouane","x":-16.79929,"y":14.97019,"h":6.99,"n":1},{"c":"Tivaouane","x":-16.81107,"y":14.95,"h":20.79,"n":3},{"c":"Tivaouane","x":-16.82557,"y":14.92604,"h":0,"n":0},{"c":"Tivaouane","x":-16.80964,"y":14.9252,"h":10.21,"n":0},{"c":"Tivaouane","x":-16.78831,"y":14.93531,"h":12.15,"n":3},{"c":"Tivaouane","x":-16.79369,"y":14.96847,"h":0,"n":0},{"c":"Tivaouane","x":-16.81007,"y":14.95655,"h":2.36,"n":0},{"c":"Tivaouane","x":-16.8218,"y":14.95339,"h":37.19,"n":3},{"c":"Tivaouane","x":-16.82786,"y":14.94024,"h":27.14,"n":2},{"c":"Tivaouane","x":-16.78889,"y":14.97315,"h":17.98,"n":0},{"c":"Tivaouane","x":-16.79828,"y":14.9409,"h":41.45,"n":8},{"c":"Tivaouane","x":-16.80597,"y":14.96805,"h":37.21,"n":2},{"c":"Tivaouane","x":-16.78883,"y":14.97134,"h":0,"n":0},{"c":"Tivaouane","x":-16.8311,"y":14.9491,"h":14.7,"n":0},{"c":"Tivaouane","x":-16.79982,"y":14.97125,"h":42.61,"n":5},{"c":"Tivaouane","x":-16.8258,"y":14.93797,"h":24.29,"n":3},{"c":"Tivaouane","x":-16.83117,"y":14.95854,"h":5.99,"n":0},{"c":"Tivaouane","x":-16.81192,"y":14.92779,"h":12.56,"n":1},{"c":"Tivaouane","x":-16.81628,"y":14.94859,"h":20.23,"n":2},{"c":"Tivaouane","x":-16.78539,"y":14.93476,"h":32.38,"n":2},{"c":"Tivaouane","x":-16.81982,"y":14.92643,"h":27.63,"n":1},{"c":"Tivaouane","x":-16.79243,"y":14.92325,"h":0,"n":0},{"c":"Tivaouane","x":-16.79612,"y":14.94055,"h":0,"n":1},{"c":"Tivaouane","x":-16.80063,"y":14.95482,"h":28.63,"n":6},{"c":"Tivaouane","x":-16.78655,"y":14.94759,"h":13.3,"n":1},{"c":"Tivaouane","x":-16.81514,"y":14.93932,"h":11.4,"n":2},{"c":"Tivaouane","x":-16.81615,"y":14.97648,"h":14.23,"n":1},{"c":"Tivaouane","x":-16.82891,"y":14.97369,"h":0,"n":0},{"c":"Tivaouane","x":-16.82251,"y":14.92982,"h":14.65,"n":2},{"c":"Tivaouane","x":-16.78881,"y":14.94542,"h":13.88,"n":2},{"c":"Tivaouane","x":-16.81143,"y":14.95802,"h":27.56,"n":1},{"c":"Tivaouane","x":-16.81885,"y":14.96259,"h":34.82,"n":3},{"c":"Tivaouane","x":-16.82584,"y":14.9428,"h":24.03,"n":2},{"c":"Tivaouane","x":-16.81084,"y":14.96327,"h":10.06,"n":2},{"c":"Tivaouane","x":-16.79791,"y":14.92974,"h":22.58,"n":5},{"c":"Tivaouane","x":-16.8219,"y":14.94094,"h":0.29,"n":1},{"c":"Tivaouane","x":-16.79562,"y":14.96166,"h":13.56,"n":3},{"c":"Tivaouane","x":-16.80276,"y":14.95677,"h":14.37,"n":1},{"c":"Tivaouane","x":-16.79396,"y":14.96818,"h":18.7,"n":1},{"c":"Tivaouane","x":-16.8239,"y":14.92558,"h":9.64,"n":1},{"c":"Tivaouane","x":-16.80269,"y":14.93245,"h":4.65,"n":0},{"c":"Tivaouane","x":-16.82932,"y":14.92567,"h":9.93,"n":2},{"c":"Tivaouane","x":-16.8176,"y":14.93341,"h":11.7,"n":1},{"c":"Tivaouane","x":-16.79748,"y":14.92328,"h":4.62,"n":1},{"c":"Tivaouane","x":-16.80265,"y":14.95023,"h":9.49,"n":0},{"c":"Tivaouane","x":-16.82741,"y":14.95153,"h":4.93,"n":4},{"c":"Tivaouane","x":-16.79001,"y":14.95851,"h":8.85,"n":0},{"c":"Khombole","x":-16.7249,"y":14.7638,"h":4.07,"n":1},{"c":"Khombole","x":-16.69469,"y":14.74322,"h":0,"n":0},{"c":"Khombole","x":-16.67303,"y":14.77937,"h":21.45,"n":1},{"c":"Khombole","x":-16.69824,"y":14.74598,"h":0,"n":0},{"c":"Khombole","x":-16.68324,"y":14.78974,"h":2.57,"n":1},{"c":"Khombole","x":-16.69469,"y":14.74427,"h":17.15,"n":1},{"c":"Khombole","x":-16.68422,"y":14.77164,"h":29.15,"n":8},{"c":"Khombole","x":-16.69133,"y":14.79129,"h":3.45,"n":0},{"c":"Khombole","x":-16.68935,"y":14.77391,"h":8.76,"n":1},{"c":"Khombole","x":-16.71517,"y":14.77584,"h":0,"n":0},{"c":"Khombole","x":-16.68652,"y":14.77979,"h":19.26,"n":3},{"c":"Khombole","x":-16.71461,"y":14.74965,"h":12.74,"n":2},{"c":"Khombole","x":-16.67321,"y":14.77943,"h":23.24,"n":3},{"c":"Khombole","x":-16.71517,"y":14.7905,"h":13.99,"n":1},{"c":"Khombole","x":-16.71468,"y":14.79556,"h":8.93,"n":1},{"c":"Khombole","x":-16.68001,"y":14.76693,"h":16.83,"n":1},{"c":"Khombole","x":-16.71433,"y":14.76162,"h":35.72,"n":3},{"c":"Khombole","x":-16.70775,"y":14.78365,"h":10.78,"n":1},{"c":"Khombole","x":-16.68803,"y":14.77231,"h":10.3,"n":1},{"c":"Khombole","x":-16.71902,"y":14.75692,"h":3.33,"n":0},{"c":"Khombole","x":-16.719,"y":14.75233,"h":0,"n":0},{"c":"Khombole","x":-16.70076,"y":14.75223,"h":13.25,"n":0},{"c":"Khombole","x":-16.71429,"y":14.7678,"h":28.5,"n":4},{"c":"Khombole","x":-16.71474,"y":14.75222,"h":4.38,"n":0},{"c":"Khombole","x":-16.72735,"y":14.74411,"h":12.52,"n":3},{"c":"Khombole","x":-16.70722,"y":14.74586,"h":9.62,"n":1},{"c":"Khombole","x":-16.71013,"y":14.79317,"h":15.08,"n":1},{"c":"Khombole","x":-16.72613,"y":14.74698,"h":0,"n":1},{"c":"Khombole","x":-16.69324,"y":14.747,"h":17.27,"n":5},{"c":"Khombole","x":-16.69294,"y":14.76737,"h":25.51,"n":0},{"c":"Khombole","x":-16.72392,"y":14.75626,"h":19.68,"n":2},{"c":"Khombole","x":-16.7102,"y":14.79494,"h":40.25,"n":2},{"c":"Khombole","x":-16.67922,"y":14.79215,"h":26.54,"n":0},{"c":"Khombole","x":-16.69542,"y":14.76487,"h":25.5,"n":4},{"c":"Khombole","x":-16.70491,"y":14.76724,"h":15.98,"n":3},{"c":"Khombole","x":-16.70194,"y":14.76327,"h":3.84,"n":0},{"c":"Khombole","x":-16.71626,"y":14.74509,"h":7.18,"n":0},{"c":"Khombole","x":-16.68262,"y":14.75883,"h":28.71,"n":6},{"c":"Khombole","x":-16.67692,"y":14.74966,"h":15.19,"n":2},{"c":"Khombole","x":-16.67711,"y":14.74857,"h":20.83,"n":2},{"c":"Khombole","x":-16.71539,"y":14.77328,"h":17.39,"n":1},{"c":"Khombole","x":-16.71055,"y":14.74837,"h":30.19,"n":0},{"c":"Khombole","x":-16.71892,"y":14.7486,"h":9.64,"n":0},{"c":"Khombole","x":-16.71075,"y":14.76895,"h":12.58,"n":2},{"c":"Khombole","x":-16.70932,"y":14.76689,"h":29.04,"n":1},{"c":"Khombole","x":-16.69258,"y":14.75047,"h":16.65,"n":0},{"c":"Khombole","x":-16.7173,"y":14.74329,"h":16.32,"n":3},{"c":"Khombole","x":-16.67662,"y":14.75345,"h":42.49,"n":2},{"c":"Khombole","x":-16.72212,"y":14.75577,"h":15.58,"n":6},{"c":"Khombole","x":-16.72749,"y":14.78618,"h":30.36,"n":0},{"c":"Khombole","x":-16.68022,"y":14.79239,"h":3.99,"n":0},{"c":"Khombole","x":-16.68864,"y":14.76493,"h":33.14,"n":1},{"c":"Khombole","x":-16.70806,"y":14.76488,"h":17.5,"n":3},{"c":"Khombole","x":-16.69468,"y":14.78145,"h":31.91,"n":2},{"c":"Khombole","x":-16.71541,"y":14.77684,"h":38.15,"n":0},{"c":"Khombole","x":-16.71848,"y":14.75298,"h":34.49,"n":2},{"c":"Khombole","x":-16.70161,"y":14.74886,"h":35.54,"n":5},{"c":"Khombole","x":-16.70818,"y":14.76664,"h":6.74,"n":0},{"c":"Khombole","x":-16.69358,"y":14.77349,"h":0.92,"n":0},{"c":"Khombole","x":-16.71571,"y":14.75053,"h":23.32,"n":2}];
@@ -165,21 +191,23 @@ const N=Z.length, cnt=k=>Z.filter(z=>z.p===k).length;
 const maxH=Math.max(...Z.filter(z=>z.h!=null).map(z=>z.h));
 const totInond=Z.reduce((s,z)=>s+(z.n||0),0);
 
-/* Scènes : [début, fin, étiquette] */
-const SC=[[0,6,""],[6,16,"Données"],[16,28,"Méthode"],[28,36,"Règles"],[36,46,"Résultats"],[46,53,"Diagnostic"],[53,60,"Conclusion"]];
-const CAP=[[.8,5.4,"Aide à la décision face au risque d’inondation, sur quatre communes de la région de Thiès."],
-[6.6,15.4,"240 zones observées lors de la campagne 2025. Aucune donnée n’est simulée ni estimée."],
-[16.6,27.4,"Un traitement en neuf phases sous R, de l’importation des données jusqu’au site web."],
-[28.6,35.4,"Trois seuils de hauteur d’eau définissent le risque, puis la priorité d’intervention."],
-[36.6,45.4,"110 zones sur 240 sont en priorité 1. Le tableau de bord permet de modifier les seuils."],
+/* Scènes : [début, fin, étiquette] (60 s exactement) */
+const SC=[[0,6,""],[6,16,"Données"],[16,22,"Méthode"],[22,30,"Règles"],[30,40,"Résultats"],[40,46,"Interface"],[46,53,"Diagnostic"],[53,60,"Conclusion"]];
+const CAP=[[0.3,5.8,"Aide à la décision : risque d’inondation dans quatre communes de Thiès."],
+[6.6,15.4,"240 zones issues du sujet de TP pour la campagne 2025. Aucune donnée n’est simulée ni estimée."],
+[16.4,21.6,"Un traitement en neuf phases sous R, de l’importation des données jusqu’au site web."],
+[22.6,29.4,"Trois seuils de hauteur d’eau définissent le risque, puis la priorité d’intervention."],
+[30.6,39.4,"110 zones sur 240 sont en priorité 1. Le tableau de bord permet de modifier les seuils."],
+[40.2,45.8,"L’interface relie carte filtrable, fiche zone, tableau triable et export."],
 [46.6,52.4,"Le diagnostic spatial ne détecte aucune structure d’autocorrélation significative."],
 [53.6,59.4,"Un outil d’aide à la décision, à valider sur le terrain."]];
+window.CAP=CAP;
 
 /* S2 : KPI */
 const K=[[N,"zones étudiées",0],[4,"communes",0],[totInond,"inondations recensées en 2025",0],[maxH,"cm : hauteur d’eau maximale",1]];
 K.forEach(k=>{const d=document.createElement("div");d.className="kpi";d.innerHTML=`<b>0</b><span>${k[1]}</span>`;$("kpis").append(d)});
 /* S3 : étapes */
-const ST=[["Importation","zones, environnement, pluie"],["Jointures","tables liées par zone"],["Nettoyage","journal des corrections"],["Description","statistiques et cartes"],["Tests","khi-deux, Spearman, Kendall"],["ACP","7 variables"],["Synthèse","risque et priorité"],["Cartes","85 planches (atlas)"],["Site web","carte, filtres, export"]];
+const ST=[["Importation","zones, environnement, pluie"],["Jointures","tables liées par zone"],["Nettoyage","journal des corrections"],["Description","statistiques et cartes"],["Tests","khi-deux, Spearman, Kendall"],["ACP","7 variables"],["Synthèse","risque et priorité"],["Cartes","90 planches (atlas)"],["Site web","carte, filtres, export"]];
 ST.forEach((s,i)=>{const d=document.createElement("div");d.className="step";d.innerHTML=`<i>${i+1}</i><div><b>${s[0]}</b><small>${s[1]}</small></div>`;$("pipe").append(d)});
 /* S4 : jauge */
 const G=[[0,12,"Faible","#4daf4a"],[12,25,"Modéré","#ff7f00"],[25,50,"Fort","#d7191c"]];
@@ -227,23 +255,25 @@ function setT(t){
   {const l=t-6;[...$("kpis").children].forEach((c,i)=>{const x=eo(pr(l,.6+i*.35,.8));fx(c,x,24);
      const v=K[i][0]*eo(pr(l,.9+i*.35,2.2));c.querySelector("b").textContent=fr(v,K[i][2]);});
    fx($("ban"),eo(pr(l,3.2,.8)),16);}
-  /* S3 */
-  {const l=t-16;[...$("pipe").children].forEach((c,i)=>fx(c,eo(pr(l,.7+i*.85,.6)),18));fx($("nt"),eo(pr(l,8.6,.8)),12);}
-  /* S4 */
-  {const l=t-28;[...$("gauge").children].forEach((g,i)=>g.style.transform=`scaleX(${eo(pr(l,.5+i*.6,.7))})`);
+  /* S3 : Méthode (6 s : 16 -> 22) */
+  {const l=t-16;[...$("pipe").children].forEach((c,i)=>fx(c,eo(pr(l,.3+i*.42,.45)),18));fx($("nt"),eo(pr(l,4.2,.6)),12);}
+  /* S4 : Règles (8 s : 22 -> 30) */
+  {const l=t-22;[...$("gauge").children].forEach((g,i)=>g.style.transform=`scaleX(${eo(pr(l,.5+i*.6,.7))})`);
    [...$("ticks").children].forEach(s=>s.style.opacity=eo(pr(l,.8,.6)));
    [...$("rules").children].forEach((r,i)=>fx(r,eo(pr(l,2.2+i*.7,.6)),14));}
-  /* S5 */
-  {const l=t-36;[...$("map").children].forEach((c,i)=>fx(c,eo(pr(l,.2+i*.15,.5)),14));
+  /* S5 : Résultats (10 s : 30 -> 40) */
+  {const l=t-30;[...$("map").children].forEach((c,i)=>fx(c,eo(pr(l,.2+i*.15,.5)),14));
    pts.forEach(p=>{const x=eo(pr(l,p.t,.35));p.e.setAttribute("r",4.2*x);p.e.style.opacity=x});
    [...$("bars").querySelectorAll(".brow")].forEach((r,i)=>{const x=eo(pr(l,2.4+i*.5,1.4)),n=+r.dataset.n;
      r.querySelector("b").textContent=fr(Math.round(n*x))+" ("+fr(Math.round(n/N*100*x))+" %)";
      r.querySelector("i").style.width=(n/Math.max(...PR.map(cnt))*100*x)+"%";fx(r,Math.min(1,x*3),10);});}
-  /* S6 */
+  /* S6 : Interface (6 s : 40 -> 46) */
+  {const l=t-40;fx($("sc1"),eo(pr(l,.3,.7)),20);fx($("sc2"),eo(pr(l,2.8,.7)),20);}
+  /* S7 : Diagnostic (7 s : 46 -> 53) */
   {const l=t-46;[...$("cards").children].forEach((c,i)=>{fx(c,eo(pr(l,.5+i*.5,.7)),22);
      const v=CD[i][1]*eo(pr(l,.9+i*.5,1.8)),b=c.querySelector("b");
      b.textContent=i===0?"p = "+fr(v,2):i===1?fr(v,1)+" %":fr(v,2).replace("-","−");});}
-  /* S7 */
+  /* S8 : Conclusion (7 s : 53 -> 60) */
   {const l=t-53;fx($("c1"),eo(pr(l,.5,.7)),16);fx($("c2"),eo(pr(l,1.2,.7)),16);
    [...$("chips").children].forEach((c,i)=>fx(c,eo(pr(l,3+i*.35,.5)),10));}
   /* sous-titres et progression */
@@ -255,14 +285,31 @@ function fit(){const s=Math.min(innerWidth/1280,innerHeight/720);$("stage").styl
 const RENDER=/[?&]render=1/.test(location.search);
 if(RENDER)document.body.classList.add("render");else{fit();addEventListener("resize",fit)}
 /* lecture en direct */
-let t0=null,playing=false,cur=0;
+let t0=null,playing=false,cur=0,audioOn=true,lastCap="";
+function parler(txt){
+  if(!audioOn||!("speechSynthesis" in window)||!txt||txt===lastCap)return;
+  lastCap=txt;
+  try{
+    window.speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(txt);
+    u.lang="fr-FR";u.rate=1.02;u.pitch=1.0;
+    const frVoice=window.speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith("fr"));
+    if(frVoice)u.voice=frVoice;
+    window.speechSynthesis.speak(u);
+  }catch{}
+}
+if($("audio-btn")){
+  $("audio-btn").onclick=()=>{audioOn=!audioOn;$("audio-btn").textContent=audioOn?"Audio : activé":"Audio : coupé";$("audio-btn").setAttribute("aria-pressed",String(audioOn));if(!audioOn&&"speechSynthesis" in window)window.speechSynthesis.cancel();};
+}
 function loop(ts){if(!playing)return;if(t0===null)t0=ts-cur*1000;cur=(ts-t0)/1000;
   if(cur>=DUR){cur=DUR;playing=false;setT(DUR);$("play").style.display="flex";return}
-  setT(cur);requestAnimationFrame(loop)}
-function start(){if(cur>=DUR)cur=0;$("play").style.display="none";playing=true;t0=null;requestAnimationFrame(loop)}
+  setT(cur);
+  const c=CAP.find(x=>cur>=x[0]&&cur<=x[1]);if(c)parler(c[2]);
+  requestAnimationFrame(loop)}
+function start(){if(cur>=DUR)cur=0;lastCap="";$("play").style.display="none";playing=true;t0=null;requestAnimationFrame(loop)}
 $("play").onclick=start;
-addEventListener("keydown",e=>{if(e.code==="Space"){e.preventDefault();if(playing){playing=false;$("play").style.display="flex"}else start()}
-  if(e.key==="r"){cur=0;setT(0)}});
+addEventListener("keydown",e=>{if(e.code==="Space"){e.preventDefault();if(playing){playing=false;if("speechSynthesis" in window)window.speechSynthesis.cancel();$("play").style.display="flex"}else start()}
+  if(e.key==="r"){cur=0;lastCap="";setT(0)}});
 window.setT=setT;setT(RENDER?0:2.6);
 </script>
 </body>

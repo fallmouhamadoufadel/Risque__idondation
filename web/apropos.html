@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="À propos : contexte universitaire, problématique, objectifs, zone d'étude, limites et crédits de la plateforme SIG.">
+  <title>À propos · Aide à la décision : risque d’inondation</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%230b6e99%27/%3E%3Cpath d=%27M16 5c4 6 8 9.500 8 14a8 8 0 0 1-16 0c0-4.500 4-8 8-14z%27 fill=%27%23edae49%27/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="apropos.html">
+  <a class="lien-evitement" href="#contenu-principal">Aller au contenu</a>
+  <header class="site"></header>
+  <main class="page texte-long" id="contenu-principal">
+    <h2 class="titre-page">À propos du projet</h2>
+    <p class="chapo">Cadre académique, problématique territoriale, approche géomatique, résultats synthétiques et perspectives d’évolution de la plateforme.</p>
+
+    <section class="bloc">
+      <h2>Contexte et problématique</h2>
+      <p id="contexte">Les inondations urbaines et périurbaines touchent régulièrement les communes de Thiès, Mbour, Tivaouane et Khombole. À partir d’observations structurées sur 240 zones (hauteur d’eau, récurrence, drainage, occupation du sol, pente, imperméabilisation, NDVI, pluviométrie), ce projet répond à une question opérationnelle : <strong>comment hiérarchiser les zones à examiner en priorité tout en restant transparent sur la qualité des données ?</strong></p>
+      <p>Ce travail a été réalisé dans le cadre de la <strong>Licence 3 Géomatique</strong> (UFR Sciences de l’Ingénieur, <strong>Université Iba Der Thiam de Thiès</strong>). Il illustre une chaîne complète de traitement spatial et statistique sous R couplée à une interface SIG web statique (HTML5, CSS3, JavaScript natif et Leaflet).</p>
+    </section>
+
+    <section class="bloc">
+      <h2>Objectifs</h2>
+      <ul>
+        <li><strong>Aide à la décision :</strong> filtrer, classer et documenter les zones selon des règles explicites et modifiables (<a href="decision.html">Module Décision</a>).</li>
+        <li><strong>Exploration territoriale :</strong> comparer les 4 communes, croiser les variables et consulter les 90 planches cartographiques produites sous R (<a href="exploration.html">Exploration territoriale</a>).</li>
+        <li><strong>Diagnostic statistique :</strong> restituer distributions, corrélations, ACP et autocorrélation spatiale (Moran) avec rigueur (<a href="diagnostic.html">Diagnostic spatial</a>).</li>
+        <li><strong>Traçabilité :</strong> distinguer valeurs mesurées, valeurs invalides nettoyées et données manquantes (<a href="methode.html">Méthode et données</a>).</li>
+      </ul>
+    </section>
+
+    <section class="bloc">
+      <h2>En quelques faits</h2>
+      <dl class="faits" id="faits"></dl>
+    </section>
+
+    <section class="bloc">
+      <h2>Limites et perspectives</h2>
+      <ul>
+        <li>Les données proviennent du sujet de travaux pratiques et n’ont pas fait l’objet d’une validation indépendante sur le terrain.</li>
+        <li>Les zones sont représentées par des localisations ponctuelles (sans polygones d’emprise ni modèle numérique de terrain haute résolution).</li>
+        <li><strong>Perspectives :</strong> intégration d’un MNT, du réseau complet de drainage, de levés GPS géolocalisés sur le terrain et d’inventaires d’infrastructures exposées.</li>
+      </ul>
+    </section>
+
+    <section class="bloc">
+      <h2>Auteur et citation</h2>
+      <ul>
+        <li><strong>Auteur :</strong> Mouhamadou Fadel FALL — Licence 3 Géomatique, UFR Sciences de l’Ingénieur, Université Iba Der Thiam de Thiès.</li>
+        <li><strong>Outils :</strong> R (<code>sf</code>, <code>dplyr</code>, <code>ggplot2</code>, <code>jsonlite</code>), HTML5 / CSS3 / JavaScript natif, Leaflet, OpenStreetMap &amp; CARTO.</li>
+      </ul>
+      <h3>Comment citer</h3>
+      <p class="citation" id="citation">FALL M. F., Aide à la décision : risque d’inondation (Thiès, Mbour, Tivaouane, Khombole), L3 Géomatique, Université Iba Der Thiam de Thiès.</p>
+    </section>
+  </main>
+  <footer class="site"></footer>
+  <script defer src="data/zones.js"></script>
+  <script defer src="data/diagnostic.js"></script>
+  <script defer src="js/commun.js"></script>
+  <script defer src="js/apropos.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "version": "1.0.0",
+  "date_generation": "2026-12-11T22:02:40Z",
+  "nb_lignes": 240,
+  "crs": "EPSG:4326 (WGS84)",
+  "total_zones": 240,
+  "nb_p1": 110,
+  "nb_p2": 44,
+  "nb_p3": 84,
+  "nb_a_documenter": 2,
+  "nb_risque_fort": 65,
+  "hauteur_max_cm": 46.59,
+  "hauteur_mediane_cm": 15.135,
+  "communes": ["Khombole", "Mbour", "Thiès", "Tivaouane"],
+  "source": "Resultat/Phase7/base_finale.csv (TP L3 Géomatique, non validé terrain)"
+}

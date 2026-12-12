@@ -1,0 +1,117 @@
+/* ==========================================================================
+   base.css — Règles de base, typographie, mise en page et accessibilité
+   Plateforme d'aide à la décision : risque d'inondation
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--police-sans);
+  font-size: var(--texte-sm);
+  color: var(--texte);
+  background: var(--fond);
+  line-height: var(--interligne-texte);
+  -webkit-font-smoothing: antialiased;
+}
+
+p, li, dd, figcaption {
+  max-width: 68ch;
+  text-wrap: pretty;
+}
+
+a {
+  color: var(--turquoise-texte);
+  text-underline-offset: 2px;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+h1, h2, h3, h4 {
+  color: var(--titre-fort);
+  line-height: var(--interligne-titre);
+}
+
+h2 {
+  font-size: var(--texte-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--turquoise-texte);
+  margin: var(--espace-4) 0 var(--espace-2);
+}
+
+.lien-evitement {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--surface);
+  color: var(--texte);
+  border: 2px solid var(--turquoise);
+  border-radius: var(--rayon-champ);
+  padding: var(--espace-2) var(--espace-3);
+  z-index: 2000;
+  font-weight: 600;
+}
+
+.lien-evitement:focus {
+  left: var(--espace-2);
+  top: var(--espace-2);
+}
+
+.page {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: var(--espace-4);
+}
+
+.page h2.titre-page {
+  font-size: var(--texte-xl);
+  text-transform: none;
+  color: var(--titre-fort);
+  margin: var(--espace-1) 0;
+  letter-spacing: -0.01em;
+}
+
+.chapo {
+  color: var(--texte-secondaire);
+  margin: 0 0 var(--espace-4);
+  max-width: 68ch;
+  text-wrap: pretty;
+}
+
+.titre-section {
+  font-size: var(--texte-lg);
+  text-transform: none;
+  letter-spacing: -0.01em;
+  color: var(--titre-fort);
+  margin: var(--espace-6) 0 var(--espace-1);
+}
+
+.sous-section {
+  color: var(--texte-secondaire);
+  margin: 0 0 var(--espace-3);
+  font-size: var(--texte-sm);
+  max-width: 68ch;
+  text-wrap: pretty;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
