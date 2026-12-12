@@ -287,6 +287,18 @@ dialog.modale-rapport[open] { display: flex; flex-direction: column; }
   .rapport-layout { grid-template-columns: 1fr; }
   .nav-lat { position: static; }
   .nav-lat ul { flex-direction: row; flex-wrap: wrap; }
+  .rapport-bandeau { padding: 20px 16px; }
+  .rapport-bandeau-inner { align-items: flex-start; }
+  .rapport-layout { padding: 16px 12px 32px; }
+  section.chapitre { padding: 18px 14px; }
+  .kpi-grille { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .interp-grille { grid-template-columns: 1fr; }
+  .barre-controles { align-items: stretch; }
+  .barre-controles label,
+  .barre-controles select,
+  .barre-controles button { width: 100%; }
+  .nav-lat a { min-height: 44px; display: flex; align-items: center; }
+  .rapport-contenu { gap: 16px; }
 }
 
 /* Impression PDF propre */

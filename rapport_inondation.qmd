@@ -1,6 +1,6 @@
 ---
 title: "Diagnostic territorial du risque d'inondation"
-subtitle: "Thiès, Mbour, Tivaouane et Khombole — Campagne 2025 (Rapport interactif autonome)"
+subtitle: "Thiès, Mbour, Tivaouane et Khombole — Campagne 2025 "
 author: "Mouhamadou Fadel FALL · L3 Géomatique, Université Iba Der Thiam de Thiès"
 date: today
 lang: fr
