@@ -76,8 +76,9 @@
     <section class="bloc video-bloc" aria-label="Vidéo de présentation">
       <video id="video" controls preload="metadata" playsinline aria-describedby="desc-video">
         <source src="video_risque_inondation_60s.mp4" type="video/mp4">
-        Votre navigateur ne lit pas cette vidéo.
+        Votre navigateur ne prend pas en charge la lecture MP4.
       </video>
+      <p id="etat-video" class="note etat-erreur" role="status" hidden>La vidéo intégrée n’a pas pu être chargée. Utilisez le bouton « Ouvrir le fichier MP4 » ci-dessous.</p>
       <p id="desc-video" class="aide">Synthèse animée du projet (durée : 60 s) : 240 zones, 4 communes, méthode R en 9 phases, seuils 12/25 cm, priorités P1/P2/P3 et limites méthodologiques.</p>
       <div class="actions" style="margin-top:8px">
         <a class="bouton" href="presentationen_60s.html" target="_blank" rel="noopener">Version interactive avec narration audio (FR)</a>
@@ -96,5 +97,13 @@
   <script defer src="js/config.js"></script>
   <script defer src="js/regles.js"></script>
   <script defer src="js/accueil.js"></script>
+  <script>
+    const video = document.getElementById("video");
+    const etatVideo = document.getElementById("etat-video");
+    if (video && etatVideo) {
+      video.addEventListener("error", () => { etatVideo.hidden = false; });
+      video.querySelector("source")?.addEventListener("error", () => { etatVideo.hidden = false; });
+    }
+  </script>
 </body>
 </html>
