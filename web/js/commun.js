@@ -55,12 +55,12 @@ function moyenne(v) {
 // ---------------------------------------------------------------------------
 const PAGES = [
   { id: "accueil",     href: "index.html",               court: "Accueil",     titre: "Accueil" },
+  { id: "apropos",     href: "apropos.html",             court: "À propos",    titre: "À propos du projet" },
   { id: "decision",    href: "decision.html",            court: "Décision",    titre: "Décision : carte et priorités" },
   { id: "exploration", href: "exploration.html",         court: "Exploration", titre: "Exploration territoriale" },
   { id: "diagnostic",  href: "diagnostic.html",          court: "Diagnostic",  titre: "Diagnostic spatial" },
   { id: "rapport",     href: "../rapport_inondation.html", court: "Rapport",   titre: "Rapport interactif autonome" },
-  { id: "methode",     href: "methode.html",             court: "Méthode",     titre: "Méthode et données" },
-  { id: "apropos",     href: "apropos.html",             court: "À propos",    titre: "À propos du projet" }
+  { id: "methode",     href: "methode.html",             court: "Méthode",     titre: "Méthode et données" }
 ];
 
 // Liens profonds : les paramètres voyagent dans la partie « # » de l'adresse.
@@ -209,7 +209,9 @@ function gabarit(pageActive) {
     bouton.setAttribute("aria-expanded", String(ouvert));
   };
 
-  h.replaceChildren(marque, nav, boutonTheme, bouton);
+  h.replaceChildren(marque, nav, bouton);
+  document.querySelectorAll("button.bouton-theme").forEach(b => b.remove());
+  document.body.append(boutonTheme);
 
   // Pied de page institutionnel en 4 parties
   const f = document.querySelector("footer.site");

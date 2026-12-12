@@ -9,18 +9,18 @@ header.site :focus-visible, .hero :focus-visible { outline-color: var(--sable); 
 .lien-evitement:focus { left: 8px; top: 8px; }
 
 /* En-tête et navigation */
-header.site { display: flex; flex-wrap: nowrap; gap: 8px 18px; align-items: center; min-height: var(--h-header); padding: 0 16px; background: var(--marine); color: #fff; position: relative; z-index: 1500; }
+header.site { display: flex; flex-wrap: nowrap; gap: 8px 18px; align-items: center; justify-content: space-between; min-height: var(--h-header); padding: 0 16px; background: var(--marine); color: #fff; position: sticky; z-index: 1500; }
 header.site .marque { display: flex; align-items: center; gap: 10px; min-width: 0; }
 header.site .logo-lien { display: flex; line-height: 0; border-radius: 7px; }
 header.site .textes-marque { display: flex; flex-direction: column; min-width: 0; }
 header.site h1 { font-size: 1rem; margin: 0; line-height: 1.2; font-weight: 700; }
 header.site h1 a { color: #fff; text-decoration: none; }
 header.site .sous-titre { font-size: .76rem; opacity: .8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-nav.principale { display: flex; gap: 2px; margin-left: auto; }
+nav.principale { position: absolute; left: 50%; transform: translateX(-50%); display: flex; gap: 2px; margin: 0; }
 nav.principale a { color: #fff; text-decoration: none; padding: 7px 12px; border-radius: 7px; font-size: .9rem; border-bottom: 2px solid transparent; }
 nav.principale a:hover { background: rgba(255, 255, 255, .12); }
 nav.principale a[aria-current="page"] { background: var(--bouton-primaire-fond); color: var(--bouton-primaire-texte); border-bottom-color: var(--sable); font-weight: 600; }
-.bouton-theme { margin-left: var(--espace-2); background: rgba(255, 255, 255, .1); color: #fff; border: 1px solid rgba(255, 255, 255, .28); border-radius: var(--rayon-champ); padding: 6px 10px; font-size: var(--texte-xs); cursor: pointer; min-height: 36px; transition: background var(--transition-rapide); }
+.bouton-theme { position: fixed; right: 18px; bottom: 18px; z-index: 1800; width: 44px; min-width: 44px; height: 44px; min-height: 44px; margin: 0; padding: 0; background: var(--marine); color: #fff; border: 1px solid rgba(255, 255, 255, .32); border-radius: 999px; box-shadow: 0 8px 24px rgba(5, 32, 47, .24); font-size: var(--texte-xs); cursor: pointer; transition: background var(--transition-rapide), transform var(--transition-rapide); }
 .bouton-theme:hover { background: rgba(255, 255, 255, .2); color: #fff; }
 .menu-bouton { display: none; margin-left: auto; background: transparent; color: #fff; border-color: rgba(255, 255, 255, .55); }
 .menu-bouton:hover { background: rgba(255, 255, 255, .15); color: #fff; }
@@ -157,7 +157,7 @@ a.kpi:hover { border-color: var(--eau); }
 .message p { margin: 0 0 8px; font-size: .92rem; }
 .message p.prudence { color: var(--texte-doux); font-size: .84rem; }
 .raccourcis { display: flex; flex-wrap: wrap; gap: 8px; }
-.video-bloc video { width: 100%; max-width: 760px; border-radius: var(--rayon); background: #06202f; display: block; }
+.video-bloc video { width: 100%; max-width: 760px; border-radius: var(--rayon); background: #06202f; color: #ffffff; display: block; }
 .mention { background: var(--eau-100); border: 1px solid var(--bordure); padding: 10px 14px; border-radius: 8px; font-size: .88rem; margin: 18px 0 0; }
 
 .pipeline { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin: 10px 0 6px; padding: 0; list-style: none; counter-reset: etape; }
@@ -181,7 +181,7 @@ a.lien-fiche { display: inline-block; margin-top: 10px; font-size: .88rem; font-
 @media (max-width: 1000px) {
   header.site { flex-wrap: wrap; padding: 8px 16px; }
   .menu-bouton { display: inline-block; }
-  nav.principale { display: none; flex-direction: column; width: 100%; margin-left: 0; gap: 2px; padding-bottom: 6px; }
+  nav.principale { position: static; transform: none; display: none; flex-direction: column; width: 100%; margin-left: 0; gap: 2px; padding-bottom: 6px; }
   nav.principale.ouverte { display: flex; }
   nav.principale a { padding: 10px 12px; }
   header.site .sous-titre { white-space: normal; }
