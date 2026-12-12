@@ -131,8 +131,10 @@ a.bouton.sur-fond.principal:hover { background: #fff; border-color: #fff; }
 .hero { background: var(--bleu-nuit); color: #fff; border-radius: 12px; padding: 32px 28px; margin: 8px 0 16px; box-shadow: var(--ombre); }
 .hero a:not(.bouton) { color: #ffffff; }
 .hero-grille { display: grid; grid-template-columns: 1.35fr 1fr; gap: 20px; align-items: center; }
-.mini-carte { height: 240px; border-radius: var(--rayon-carte); border: 1px solid rgba(255,255,255,.25); overflow: hidden; background: #eef2f6; }
-@media (max-width: 900px) { .hero-grille { grid-template-columns: 1fr; } .mini-carte { height: 200px; } }
+.scene-inondation { position: relative; height: 240px; border-radius: var(--rayon-carte); border: 1px solid rgba(255,255,255,.25); overflow: hidden; background: #dceaf1; }
+.scene-inondation canvas { width: 100%; height: 100%; display: block; }
+.scene-legende { position: absolute; left: 12px; bottom: 10px; max-width: calc(100% - 24px); padding: 5px 8px; border-radius: 6px; background: rgba(4,22,34,.78); color: #fff; font-size: .72rem; line-height: 1.2; }
+@media (max-width: 900px) { .hero-grille { grid-template-columns: 1fr; } .scene-inondation { height: 200px; } }
 .legende-repliable summary { cursor: pointer; font-weight: 600; font-size: .82rem; margin-bottom: 4px; }
 .hero .sur-titre { color: var(--sable); font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; margin: 0 0 8px; }
 .hero h2 { font-size: var(--texte-hero); line-height: 1.15; color: #fff; text-transform: none; letter-spacing: 0; margin: 0 0 12px; max-width: 24ch; }

@@ -30,7 +30,10 @@
             <a class="bouton sur-fond" href="diagnostic.html">Consulter le diagnostic</a>
           </div>
         </div>
-        <div id="mini-carte" class="mini-carte" role="region" aria-label="Carte de localisation des quatre communes étudiées"></div>
+        <div class="scene-inondation" role="img" aria-label="Illustration conceptuelle animée d'une montée naturelle des eaux">
+          <canvas id="animation-inondation" aria-hidden="true"></canvas>
+          <span class="scene-legende">Illustration conceptuelle de la montée des eaux</span>
+        </div>
       </div>
     </section>
 
@@ -89,7 +92,6 @@
     <p class="mention"><strong>Limites des données.</strong> Les données proviennent du travail pratique (L3 Géomatique, UIDT Thiès) et n’ont pas fait l’objet d’une validation indépendante sur le terrain. Les résultats doivent être interprétés dans les limites des observations disponibles ; toute valeur absente est affichée comme « Non disponible » ou « — ».</p>
   </main>
   <footer class="site"></footer>
-  <script defer src="lib/leaflet.js"></script>
   <script defer src="data/zones.js"></script>
   <script defer src="data/couches.js"></script>
   <script defer src="data/diagnostic.js"></script>

@@ -25,26 +25,136 @@ function lien(texte, href) {
   return a;
 }
 
-// Mini-carte Leaflet sur fond gris clair avec marqueurs agrandis
-if (typeof L !== "undefined" && $("mini-carte") && Z.length) {
-  const mini = L.map("mini-carte", { preferCanvas: true, zoomControl: false, attributionControl: false, scrollWheelZoom: false });
-  const pts = Z.filter(z => z.latitude != null && z.longitude != null).map(z => [z.latitude, z.longitude]);
-  if (pts.length) mini.fitBounds(pts, { padding: [16, 16] });
-  if (window.COUCHES?.thies?.geojson) {
-    L.geoJSON(window.COUCHES.thies.geojson, { style: { color: "#0b3c5d", weight: 1.6, fillColor: "#dce4ec", fillOpacity: 0.6 } }).addTo(mini);
+// Animation conceptuelle naturelle : pluie, terrain et montée progressive des eaux.
+(function initSceneInondation() {
+  const canvas = $("animation-inondation");
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let width = 0;
+  let height = 0;
+  let frame = 0;
+  let raf = 0;
+  let visible = true;
+  let drops = [];
+
+  function resize() {
+    const rect = canvas.getBoundingClientRect();
+    const scale = Math.min(window.devicePixelRatio || 1, 2);
+    width = Math.max(1, rect.width);
+    height = Math.max(1, rect.height);
+    canvas.width = Math.round(width * scale);
+    canvas.height = Math.round(height * scale);
+    ctx.setTransform(scale, 0, 0, scale, 0, 0);
+    drops = Array.from({ length: Math.max(18, Math.round(width / 18)) }, (_, i) => ({
+      x: (i * 37 + 13) % Math.max(1, width),
+      y: (i * 53 + 19) % Math.max(1, height * 0.55),
+      length: 6 + (i % 5) * 2,
+      speed: 0.35 + (i % 7) * 0.05
+    }));
   }
-  for (const z of Z) {
-    if (z.latitude != null && z.longitude != null) {
-      L.circleMarker([z.latitude, z.longitude], {
-        radius: 5.5,
-        color: "#ffffff",
-        weight: 1.2,
-        fillColor: CONFIG.priorites[z.priorite] || "#8a8f94",
-        fillOpacity: 0.9
-      }).addTo(mini);
+
+  function draw(time) {
+    if (!visible) return;
+    frame += reduced.matches ? 0 : 0.006;
+    const t = reduced.matches ? 0.12 : time * 0.001;
+
+    ctx.clearRect(0, 0, width, height);
+
+    const sky = ctx.createLinearGradient(0, 0, 0, height);
+    sky.addColorStop(0, "#dceaf1");
+    sky.addColorStop(0.62, "#edf4f7");
+    sky.addColorStop(1, "#c7dde7");
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, width, height);
+
+    ctx.fillStyle = "#eef4f6";
+    ctx.beginPath();
+    ctx.moveTo(0, height * 0.48);
+    ctx.bezierCurveTo(width * 0.18, height * 0.43, width * 0.28, height * 0.52, width * 0.43, height * 0.46);
+    ctx.bezierCurveTo(width * 0.60, height * 0.38, width * 0.74, height * 0.46, width, height * 0.39);
+    ctx.lineTo(width, height);
+    ctx.lineTo(0, height);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.fillStyle = "#8fa9aa";
+    ctx.beginPath();
+    ctx.moveTo(0, height * 0.62);
+    ctx.bezierCurveTo(width * 0.17, height * 0.54, width * 0.31, height * 0.64, width * 0.48, height * 0.58);
+    ctx.bezierCurveTo(width * 0.67, height * 0.50, width * 0.82, height * 0.58, width, height * 0.52);
+    ctx.lineTo(width, height);
+    ctx.lineTo(0, height);
+    ctx.closePath();
+    ctx.fill();
+
+    const waterLevel = height * (reduced.matches ? 0.68 : 0.66 + Math.sin(frame * 0.72) * 0.018);
+    ctx.fillStyle = "rgba(11,110,153,0.78)";
+    ctx.beginPath();
+    ctx.moveTo(0, waterLevel);
+    for (let x = 0; x <= width; x += 8) {
+      const y = waterLevel + Math.sin(x * 0.028 + t * 1.4) * 3.2 + Math.sin(x * 0.075 - t * 0.9) * 1.4;
+      ctx.lineTo(x, y);
     }
+    ctx.lineTo(width, height);
+    ctx.lineTo(0, height);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.strokeStyle = "rgba(255,255,255,0.38)";
+    ctx.lineWidth = 1;
+    for (let i = 0; i < 5; i++) {
+      const cy = waterLevel + 18 + i * 14;
+      ctx.beginPath();
+      ctx.ellipse(width * (0.24 + i * 0.13), cy, 18 + i * 5, 3.5, 0, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+
+    if (!reduced.matches) {
+      ctx.strokeStyle = "rgba(11,60,93,0.28)";
+      ctx.lineWidth = 1;
+      for (const drop of drops) {
+        drop.y += drop.speed;
+        if (drop.y > waterLevel) drop.y = -drop.length;
+        ctx.beginPath();
+        ctx.moveTo(drop.x, drop.y);
+        ctx.lineTo(drop.x - 2, drop.y + drop.length);
+        ctx.stroke();
+      }
+    }
+
+    ctx.fillStyle = "#0b3c5d";
+    ctx.fillRect(width * 0.14, height * 0.60, 4, height * 0.12);
+    ctx.beginPath();
+    ctx.moveTo(width * 0.14 - 10, height * 0.61);
+    ctx.quadraticCurveTo(width * 0.14, height * 0.50, width * 0.14 + 10, height * 0.61);
+    ctx.closePath();
+    ctx.fill();
+
+    raf = requestAnimationFrame(draw);
   }
-}
+
+  const observer = new IntersectionObserver(entries => {
+    visible = entries[0]?.isIntersecting !== false;
+    if (visible) {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(draw);
+    } else {
+      cancelAnimationFrame(raf);
+    }
+  });
+  observer.observe(canvas);
+
+  resize();
+  addEventListener("resize", resize, { passive: true });
+  reduced.addEventListener?.("change", () => {
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(draw);
+  });
+  raf = requestAnimationFrame(draw);
+})();
 
 // Lecture optionnelle de data/resultats.json si servi en HTTP (sans casser file://)
 fetch("data/resultats.json").then(r => r.ok ? r.json() : null).then(res => {
